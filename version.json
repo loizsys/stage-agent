@@ -1,7 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-10",
   "nouveautes": [
-    "Première version pour la classe : recherche, lettres, suivi, réponses, entretiens, départ."
+    "Installation en un message : colle le lien du dépôt dans Claude",
+    "Bouton « Programme la recherche quotidienne »",
+    "Bandeau de mise à jour adapté à ton installation"
   ]
 }

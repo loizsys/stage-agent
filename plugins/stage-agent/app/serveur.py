@@ -63,6 +63,19 @@ NOM_PLAN = "plan-depart.md"
 PROMPT_AIDES_SUITE = ("Lis la section « Aides à la mobilité » des consignes et `stage candidat`, puis recherche les aides "
                       "auxquelles j'ai droit pour mon stage à l'étranger et écris donnees/aides-mobilite.md. "
                       "N'envoie rien et ne remplis aucun formulaire.")
+def prompt_planifier():
+    """Demande à Claude de créer la recherche quotidienne. Avec le plugin, la consigne passe par la skill
+    (son chemin change à chaque mise à jour) ; sinon par la commande stage, dont le chemin est stable."""
+    if VER.mode() == "plugin":
+        consigne = "Utilise la skill stage-agent:recherche (session de recherche Stage Agent complète, n'envoie rien)."
+    else:
+        consigne = f"{contexte()} {PROMPT_RECHERCHE_SUITE}"
+    return ("Crée une tâche planifiée Claude nommée « Recherche Stage Agent », tous les jours à 8 h (heure locale), "
+            f"dont la consigne est exactement : « {consigne} » "
+            "Demande-moi d'abord de confirmer l'heure. Si tu ne peux pas créer de tâche planifiée ici, explique-moi "
+            "comment la créer moi-même dans l'application Claude, avec cette consigne.")
+
+
 PROMPT_VEILLE_SUITE = ("Lis la section « Veille » des consignes, puis vérifie maintenant toutes les pistes actives de la "
                        "veille (`stage veille liste`). N'envoie rien.")
 
@@ -645,6 +658,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 M.maj_config(GMAIL_MOT_DE_PASSE_APPLICATION="",
                              FOURNISSEUR="" if M.lire_config().get("FOURNISSEUR") == "gmail" else M.lire_config().get("FOURNISSEUR"))
                 return self._json(200, {"ok": True})
+            if parties == ["api", "planifier"]:
+                return self._json(200, {"ok": True, **copier_et_ouvrir(prompt_planifier())})
             if parties == ["api", "recherche"]:
                 return self._json(200, {"ok": True, **copier_et_ouvrir(f"{contexte()} {PROMPT_RECHERCHE_SUITE}")})
             if parties == ["api", "boite", "relever"]:

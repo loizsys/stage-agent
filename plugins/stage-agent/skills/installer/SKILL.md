@@ -50,9 +50,20 @@ Demande l'accord de l'élève avant d'installer un logiciel. Ne demande jamais d
 8. **Signature (facultatif)** : s'il a une image de sa signature, copie-la en `documents/signature.png`.
 9. **Ouvrir l'application** : `stage ouvrir`. Montre-lui la page Profil, puis Réglages › Messagerie
    (« Compte de l'école » si l'école l'a activé, sinon « Manuel »).
-10. **Recherche quotidienne** : si tu peux créer une tâche planifiée, propose « tous les jours à 8 h »
-    avec pour consigne : « Utilise la skill stage-agent:recherche. » Sinon, explique qu'il peut lancer
-    `/stage-agent:recherche` quand il veut.
+10. **Recherche quotidienne (à proposer systématiquement)** : explique que Claude peut chercher de
+    nouvelles offres tout seul chaque matin, sans rien envoyer, tant que l'application Claude est
+    ouverte (sinon la recherche se fait à la prochaine ouverture). Demande s'il la veut et à quelle heure
+    (8 h par défaut). S'il accepte :
+    - si tu as un outil pour créer une tâche planifiée, crée « Recherche Stage Agent », tous les jours à
+      l'heure choisie, avec pour consigne exacte : « Utilise la skill stage-agent:recherche (session de
+      recherche Stage Agent complète, n'envoie rien). » (installation simple sans plugin : « Lis
+      ~/.stage-agent/app/skills/recherche/SKILL.md et suis-le, en remplaçant ${CLAUDE_PLUGIN_ROOT} par
+      ~/.stage-agent/app. ») ;
+    - sinon, explique-lui comment la créer dans l'application Claude (section des tâches planifiées)
+      avec cette consigne, ou qu'il pourra le faire plus tard avec le bouton « Programme la recherche
+      quotidienne » de l'accueil de Stage Agent.
+    Sans tâche planifiée, il lance `/stage-agent:recherche` (ou le bouton « Lancer une recherche ») quand
+    il veut.
 
 Termine par un récapitulatif en 5 lignes : dossier de travail, ce qui est prêt, ce qu'il reste à faire.
 

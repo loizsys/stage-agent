@@ -24,6 +24,16 @@ def actuelle():
         return "dev"
 
 
+def mode():
+    """« plugin » (installé par Claude), « simple » (copie dans ~/.stage-agent/app) ou « dev »."""
+    if actuelle() == "dev":
+        return "dev"
+    code = C.CODE.replace("\\", "/")
+    if "/.claude/plugins/" in code:
+        return "plugin"
+    return "simple"
+
+
 def publication():
     try:
         with open(os.path.join(C.MODELES, "publication.json"), encoding="utf-8") as f:
@@ -86,6 +96,8 @@ def etat(forcer=False):
         "nouveautes": d["nouveautes"] if d else [],
         "disponible": bool(d and plus_recente(d["version"], v)),
         "catalogue": pub["catalogue"],
+        "mode": mode(),
+        "lien": f"https://github.com/{pub['depot']}" if pub["depot"] else "",
         "commande": f"claude plugin update stage-agent@{pub['catalogue']}",
     }
 

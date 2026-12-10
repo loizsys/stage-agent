@@ -1,0 +1,79 @@
+# Installer ou mettre à jour Stage Agent — guide pour Claude
+
+Ce fichier s'adresse à Claude. Un élève t'a donné le lien https://github.com/loizsys/stage-agent et
+t'a demandé d'installer (ou de mettre à jour) Stage Agent. Suis ces étapes dans l'ordre et parle-lui
+en français, simplement, une étape à la fois. Ne lui demande jamais de mot de passe. Demande son accord
+avant d'installer un logiciel. Ce dépôt ne contient que du code : rien ne doit être envoyé ailleurs.
+
+## 1. Installer le plugin
+
+Le but : que le plugin `stage-agent` du catalogue `loizsys/stage-agent` soit installé pour
+l'utilisateur (portée « user »). Essaie dans cet ordre et arrête-toi dès que ça marche.
+
+**A. Avec la commande `claude`** (si `claude --version` répond) :
+
+```
+claude plugin install stage-agent --marketplace loizsys/stage-agent
+```
+
+**B. Sinon, l'élève tape lui-même une commande** (tu ne peux pas lancer une commande « / » à sa
+place). Demande-lui de copier ceci dans la zone de message et de l'envoyer :
+
+```
+/plugin install stage-agent --marketplace loizsys/stage-agent
+```
+
+Si l'application refuse la commande, guide-le à la souris : bouton **+** à côté de la zone de message ›
+**Add plugins** (ou **Plugins** › **Browse plugins**) › ajouter le catalogue `loizsys/stage-agent`
+s'il ne le voit pas › **stage-agent** › **Install**, pour son compte (« user »).
+
+Quand c'est fait, demande-lui d'activer la mise à jour automatique (conseillé) : `/plugin` › onglet
+*Marketplaces* › *stage-agent* › mise à jour automatique. S'il ne trouve pas, ce n'est pas grave :
+l'application affichera un bandeau quand une nouvelle version sortira.
+
+**C. Si les plugins ne sont pas disponibles chez lui** (option absente, erreur persistante), fais une
+installation simple, sans plugin :
+- télécharge https://github.com/loizsys/stage-agent/archive/refs/heads/main.zip dans un dossier
+  temporaire vide et décompresse-le (Mac : `unzip` ; Windows : `Expand-Archive` dans PowerShell) ;
+- copie le dossier `plugins/stage-agent` de l'archive vers `~/.stage-agent/app`
+  (Windows : `%USERPROFILE%\.stage-agent\app`), en remplaçant l'ancien s'il existe. Ce dossier ne
+  contient que du code : les données de l'élève sont ailleurs et ne sont jamais touchées.
+
+## 2. Trouver le dossier du plugin
+
+Les commandes `/stage-agent:…` n'apparaîtront qu'à la prochaine conversation (ou après
+`/reload-plugins`). Pour continuer tout de suite, trouve le dossier installé, celui qui contient
+`app/stage.py` et `skills/` :
+- Mac : `find ~/.claude/plugins -path "*stage-agent*" -name stage.py -path "*/app/*" 2>/dev/null` ;
+- Windows (PowerShell) : `Get-ChildItem $HOME\.claude\plugins -Recurse -Filter stage.py | Where-Object FullName -like "*stage-agent*\app\*"` ;
+- installation simple (C) : `~/.stage-agent/app`.
+
+S'il y en a plusieurs, prends la version la plus récente. Ce dossier (le parent de `app/`) est
+`${CLAUDE_PLUGIN_ROOT}` dans les fichiers du plugin.
+
+## 3. Installation guidée
+
+Lis `skills/installer/SKILL.md` dans ce dossier et suis-le en remplaçant `${CLAUDE_PLUGIN_ROOT}` par le
+chemin trouvé (et `{{COMMUN}}` éventuel par le bloc « Lancer les outils » qu'il contient). Il vérifie
+Python et les PDF, crée le dossier de travail, lit le CV, remplit le profil et ouvre l'application.
+
+Si l'élève avait déjà installé Stage Agent (`~/.stage-agent/dossier.txt` existe et le dossier qu'il
+indique contient `donnees/profil.json`), ne refais pas l'installation guidée : lance seulement
+`<python> "<dossier du plugin>/app/stage.py" ouvrir`, qui redémarre l'application sur la nouvelle version.
+
+## 4. Pour finir
+
+Si la recherche quotidienne n'a pas été programmée pendant l'installation guidée, propose-la maintenant
+(étape 10 de `skills/installer/SKILL.md`) : c'est ce qui fait gagner le plus de temps.
+
+Dis-lui en trois lignes ce qui est prêt et ce qu'il fera ensuite :
+- les commandes `/stage-agent:recherche`, `/stage-agent:entretien`, `/stage-agent:ouvrir`… (à partir de
+  la prochaine conversation ; avec l'installation simple, il suffit de te demander « lance une
+  recherche Stage Agent » ou d'utiliser les boutons de l'application) ;
+- la recherche quotidienne (programmée ou non, et à quelle heure) ;
+- rien n'est jamais envoyé sans son clic.
+
+## Mettre à jour (installation simple seulement)
+
+Si on te demande de mettre à jour une installation simple (C) : refais l'étape 1-C, puis lance
+`<python> "~/.stage-agent/app/app/stage.py" ouvrir`. Avec le plugin, la mise à jour passe par `/plugin`.

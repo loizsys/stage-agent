@@ -308,13 +308,15 @@ function bandeauMiseAJour() {
     h("div", { class: "corps" },
       h("b", {}, `Nouvelle version ${MAJ.derniere} de Stage Agent`, h("span", {}, ` (tu as la ${MAJ.actuelle})`)),
       MAJ.nouveautes.length ? h("ul", {}, MAJ.nouveautes.map(n => h("li", {}, n))) : null,
-      h("ol", {},
+      MAJ.mode === "plugin" ? h("ol", {},
         h("li", {}, "Dans Claude (onglet Code), tape ", h("code", {}, "/plugin"), ", onglet ", h("i", {}, "Installed"), ", choisis ", h("i", {}, "stage-agent"), " puis ", h("i", {}, "Update now"), "."),
-        h("li", {}, "Relance l'application : ", h("code", {}, "/stage-agent:ouvrir"), ". Tes candidatures et réglages ne bougent pas.")),
-      h("small", {}, "Pour ne plus y penser : ", h("code", {}, "/plugin"), " › ", h("i", {}, "Marketplaces"), " › ", h("i", {}, MAJ.catalogue), " › active la mise à jour automatique.")),
+        h("li", {}, "Relance l'application : ", h("code", {}, "/stage-agent:ouvrir"), ". Tes candidatures et réglages ne bougent pas."))
+      : h("ol", {}, h("li", {}, "Dans Claude (onglet Code), envoie : ", h("code", {}, `Mets à jour Stage Agent : ${MAJ.lien}`), ". Claude remplace le code et relance l'application ; tes candidatures et réglages ne bougent pas.")),
+      MAJ.mode === "plugin" ? h("small", {}, "Pour ne plus y penser : ", h("code", {}, "/plugin"), " › ", h("i", {}, "Marketplaces"), " › ", h("i", {}, MAJ.catalogue), " › active la mise à jour automatique.") : null),
     h("div", { class: "actions" },
-      h("button", { class: "btn primaire petit", onclick: () => copier("/plugin", "« /plugin » copié : colle-le dans Claude") }, ic("fichier"), "Copier /plugin"),
-      h("button", { class: "btn fantome petit", title: "Commande à lancer dans un terminal", onclick: () => copier(MAJ.commande, "Commande copiée : colle-la dans un terminal") }, "Commande terminal"),
+      MAJ.mode === "plugin"
+        ? h("button", { class: "btn primaire petit", onclick: () => copier("/plugin", "« /plugin » copié : colle-le dans Claude") }, ic("fichier"), "Copier /plugin")
+        : h("button", { class: "btn primaire petit", onclick: () => copier(`Mets à jour Stage Agent : ${MAJ.lien}`, "Demande copiée : colle-la dans Claude") }, ic("fichier"), "Copier la demande"),
       h("button", { class: "btn fantome petit", onclick: () => { try { localStorage.setItem("stage-maj-masquee", MAJ.derniere); } catch (e) {} rendre(); } }, "Plus tard")));
 }
 
@@ -349,6 +351,11 @@ async function lancerClaude(btn, chemin, titre, suite = "", donnees = {}) {
     lignes: [["Demande", r.prompt]],
   });
 }
+function programmerRecherche(btn) {
+  try { localStorage.setItem("stage-planifiee", "1"); } catch (e) {}
+  return lancerClaude(btn, "/api/planifier", "Recherche quotidienne", "Claude te demandera de confirmer l'heure, puis créera la tâche. Elle tourne quand l'application Claude est ouverte.");
+}
+function planifiee() { try { return localStorage.getItem("stage-planifiee") === "1"; } catch (e) { return false; } }
 const lancerRecherche = btn => lancerClaude(btn, "/api/recherche", "Demande de recherche prête", "Les candidatures apparaîtront ici, à valider.");
 
 function vueAccueil() {
@@ -387,6 +394,7 @@ function vueAccueil() {
   const tache = (href, icone, titre, sous) => h("a", { class: "tache", href }, h("div", { class: "ic" }, ic(icone)), h("div", {}, h("b", {}, titre), h("small", {}, sous)), ic("fleche", "i fleche"));
   const taches = [];
   if (!E.profil.verifie) taches.push(tache("#/profil", "profil", "Vérifie tes critères", "Domaines, pays, dates : l'agent s'en sert à chaque recherche"));
+  if (!planifiee() && E.version !== "dev") taches.push(h("button", { type: "button", class: "tache", onclick: e => programmerRecherche(e.currentTarget) }, h("div", { class: "ic" }, ic("calendrier")), h("div", {}, h("b", {}, "Programme la recherche quotidienne"), h("small", {}, "Claude cherche de nouvelles offres chaque matin à 8 h, sans rien envoyer")), ic("fleche", "i fleche")));
   if (!E.smtp_pret) taches.push(tache("#/reglages", "cle", "Connecte ta messagerie", MSG().microsoft_configure ? "Ton compte de l'école, en un clic" : "Pour envoyer en un clic"));
   const nbRep = listes.reponses().length;
   if (nbRep) taches.push(tache("#/reponses", "boite", `${nbRep} réponse${nbRep > 1 ? "s" : ""} à lire`, "Vérifie le classement proposé et valide"));
@@ -549,7 +557,7 @@ function detail(c, portail) {
       const ok = await confirmer({
         titre: "Confirmer l'envoi", icone: "valider", ok: "Envoyer maintenant",
         secondaire: cr ? "Programmer" : null,
-        texte: cr ? "Envoie maintenant, ou programme l'envoi au meilleur moment pour le recruteur (mardi à jeudi, en matinée chez lui). Vérifie une dernière fois :" : "Ce mail part immédiatement depuis ton Gmail. Vérifie une dernière fois :",
+        texte: cr ? "Envoie maintenant, ou programme l'envoi au meilleur moment pour le recruteur (mardi à jeudi, en matinée chez lui). Vérifie une dernière fois :" : `Ce mail part immédiatement depuis ${E.adresse || "ta messagerie"}. Vérifie une dernière fois :`,
         lignes: [["À", c.email], ["De", E.adresse], ["Objet", br.objet], ["Pièces jointes", c.pieces_jointes.map(nomFichier).join(" · ")],
           ...(cr ? [["Programmé pour", cr.meme_heure ? cr.local : `${cr.local} sur place, soit ${cr.paris} à Paris`]] : []),
           ["Aujourd'hui", `${E.envoyes_aujourdhui + 1}ᵉ envoi sur ${E.plafond} max`]],
@@ -1549,7 +1557,8 @@ function vueReglages() {
     h("p", { class: "desc" }, "L'agent est Claude : il cherche sur le web, vérifie les adresses publiées et rédige les lettres au format de ta lettre modèle."),
     h("div", { style: { display: "grid", gap: "10px" } },
       h("div", { class: "ligne-info" }, h("span", { class: "k" }, "À la demande"), h("span", {}, "Bouton « Lancer une recherche » de l'accueil.")),
-      h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Automatique"), h("span", {}, "Tous les jours vers 8 h, par une tâche planifiée Claude (l'app Claude doit être ouverte ; sinon elle tourne au prochain lancement). Elle prépare d'abord les dossiers d'entretien en attente.")),
+      h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Automatique"), h("span", {}, "Tous les jours vers 8 h, par une tâche planifiée Claude (l'app Claude doit être ouverte ; sinon elle tourne au prochain lancement). Elle prépare d'abord les dossiers d'entretien en attente.",
+        h("br"), h("button", { class: "btn petit", style: { marginTop: "8px" }, onclick: e => programmerRecherche(e.currentTarget) }, ic("calendrier"), "Programmer avec Claude"))),
       h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Par session"), h("span", {}, `${E.profil.par_session} candidatures maximum (réglable dans Profil).`))));
 
   const fichiers = h("div", { class: "carte pad" }, h("h3", {}, "Documents"),

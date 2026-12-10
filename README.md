@@ -7,25 +7,24 @@ tes réponses, prépare tes entretiens et ton départ. **Rien ne part jamais san
 Chacun l'utilise avec **son propre abonnement Claude**, et **ses données restent sur son ordinateur**
 (dossier `Documents/StageAgent`). Marche sur Mac et sur Windows.
 
-## Installer (une seule fois)
+## Installer (une seule fois, environ 15 minutes)
 
-1. Ouvre l'application Claude, onglet **Code** (ou Claude Code dans un terminal).
-2. Ajoute le catalogue de la classe, puis installe le plugin :
-   ```
-   /plugin marketplace add loizsys/stage-agent
-   /plugin install stage-agent@stage-agent
-   ```
-   (Sans GitHub : décompresse le .zip reçu et, dans un terminal, lance
-   `claude --plugin-dir chemin/vers/stage-agent/plugins/stage-agent`.)
-3. Lance l'installation guidée : `/stage-agent:installer`. Claude vérifie Python et de quoi faire les
-   PDF (Word ou LibreOffice), crée ton dossier, lit ton CV, remplit ton profil et ouvre l'application.
+1. Installe l'application Claude (claude.com/download) et ouvre l'onglet **Code**.
+2. Démarre une conversation (dossier au choix, par exemple Documents) et envoie :
+   > Installe Stage Agent : https://github.com/loizsys/stage-agent
+3. Claude t'explique quoi faire : à un moment, il te demandera de copier une commande `/plugin …`
+   dans la zone de message ou de cliquer sur **+** › **Plugins**. Ensuite il vérifie Python et les PDF,
+   lit ton CV, remplit ton profil avec toi, te propose une **recherche automatique chaque matin** et
+   ouvre l'application.
+
+Il te faut : un abonnement Claude qui donne accès à l'onglet Code, et ton CV en Word (.docx).
 
 ## Au quotidien
 
 | Commande | Ce qu'elle fait |
 |---|---|
 | `/stage-agent:ouvrir` | Ouvre le tableau de bord (http://127.0.0.1:8765) |
-| `/stage-agent:recherche` | Une session de recherche complète (aussi programmable chaque matin) |
+| `/stage-agent:recherche` | Une session de recherche complète (programmable chaque matin : bouton « Programme la recherche quotidienne » de l'accueil) |
 | `/stage-agent:entretien <id>` | Dossier de préparation d'un entretien ; ajoute « simulation » pour t'entraîner |
 | `/stage-agent:interlocuteur <id>` | Trouve qui contacter sur LinkedIn (tu envoies toi-même) |
 | `/stage-agent:lettre <id> <demande>` | Retouche une lettre |
