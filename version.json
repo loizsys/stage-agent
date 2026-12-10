@@ -1,7 +1,8 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "2026-12-10",
   "nouveautes": [
-    "Installation : ajouter d'abord le catalogue loizsys/stage-agent (Personnaliser › Plugins › Ajouter un marketplace)"
+    "Bouton « Vérifier les mises à jour » dans Réglages",
+    "Les nouvelles versions sont détectées en une heure au plus"
   ]
 }

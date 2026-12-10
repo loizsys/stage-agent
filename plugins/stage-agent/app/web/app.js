@@ -1559,6 +1559,13 @@ function vueReglages() {
       h("div", { class: "ligne-info" }, h("span", { class: "k" }, "À la demande"), h("span", {}, "Bouton « Lancer une recherche » de l'accueil.")),
       h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Automatique"), h("span", {}, "Tous les jours vers 8 h, par une tâche planifiée Claude (l'app Claude doit être ouverte ; sinon elle tourne au prochain lancement). Elle prépare d'abord les dossiers d'entretien en attente.",
         h("br"), h("button", { class: "btn petit", style: { marginTop: "8px" }, onclick: e => programmerRecherche(e.currentTarget) }, ic("calendrier"), "Programmer avec Claude"))),
+      h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Version"), h("span", {}, E.version === "dev" ? "Version de développement" : `Stage Agent ${E.version}`,
+        E.version === "dev" ? null : h("button", { class: "btn petit fantome", style: { marginLeft: "8px" }, onclick: async e => {
+          const b = e.currentTarget; b.disabled = true;
+          try { localStorage.removeItem("stage-maj-masquee"); } catch (er) {}
+          const m = await verifierMiseAJour(true); b.disabled = false;
+          toast(!m || !m.derniere ? "Impossible de vérifier pour l'instant (connexion ?)." : m.disponible ? `Version ${m.derniere} disponible : voir le bandeau en haut.` : "Tu as la dernière version.", !m || !m.derniere);
+        } }, "Vérifier les mises à jour"))),
       h("div", { class: "ligne-info" }, h("span", { class: "k" }, "Par session"), h("span", {}, `${E.profil.par_session} candidatures maximum (réglable dans Profil).`))));
 
   const fichiers = h("div", { class: "carte pad" }, h("h3", {}, "Documents"),
@@ -1584,4 +1591,4 @@ window.addEventListener("beforeunload", e => { if (profilModifie) { e.preventDef
 window.addEventListener("focus", () => { if (["accueil", "suivi"].includes(route()) && !document.querySelector("dialog[open]")) charger(); });
 charger();
 verifierMiseAJour();
-setInterval(() => verifierMiseAJour(), 6 * 3600 * 1000);
+setInterval(() => verifierMiseAJour(), 3600 * 1000);

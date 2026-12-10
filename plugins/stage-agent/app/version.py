@@ -13,7 +13,7 @@ import urllib.request
 import chemins as C
 
 CACHE = os.path.join(C.dossier_application(), "mise-a-jour.json")
-DELAI = 6 * 3600
+DELAI = 3600
 
 
 def actuelle():
