@@ -1,0 +1,752 @@
+{
+ "maj": "2026-11-30",
+ "source": {
+  "nom": "Numbeo — prix moyens nationaux relevés par les utilisateurs, convertis en euros",
+  "url": "https://www.numbeo.com/cost-of-living/",
+  "periode": "novembre 2026",
+  "avertissement": "Moyennes nationales : les capitales sont plus chères, les petites villes moins. Ce sont des repères, pas des devis."
+ },
+ "reference": "France",
+ "pays": {
+  "France": {
+   "numbeo": "France",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=France&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 15,
+    "fastfood": 12,
+    "biere_bar": 6.5,
+    "cappuccino": 3.51,
+    "lait": 1.19,
+    "pain": 1.8,
+    "riz": 2.33,
+    "oeufs": 3.81,
+    "fromage": 17.79,
+    "poulet": 12.15,
+    "pommes": 2.79,
+    "bananes": 2.08,
+    "tomates": 3.27,
+    "pommes_de_terre": 2.01,
+    "ticket": 1.9,
+    "pass_mois": 53,
+    "essence": 1.93,
+    "charges_85m2": 208.03,
+    "forfait_mobile": 14.29,
+    "internet": 30.37,
+    "salle_sport": 36.03,
+    "cinema": 12,
+    "loyer_centre": 810.53,
+    "loyer_hors_centre": 637.85,
+    "salaire_net": 2619.13
+   },
+   "notes": {}
+  },
+  "Suède": {
+   "numbeo": "Sweden",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Sweden&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 13.35,
+    "fastfood": 9.79,
+    "biere_bar": 7.12,
+    "cappuccino": 4.13,
+    "lait": 1.44,
+    "pain": 2.64,
+    "riz": 3.17,
+    "oeufs": 3.73,
+    "fromage": 10.34,
+    "poulet": 10.43,
+    "pommes": 2.71,
+    "bananes": 2.28,
+    "tomates": 3.86,
+    "pommes_de_terre": 1.52,
+    "ticket": 3.29,
+    "pass_mois": 73,
+    "essence": 1.59,
+    "charges_85m2": 139.01,
+    "forfait_mobile": 22.04,
+    "internet": 38.15,
+    "salle_sport": 36.56,
+    "cinema": 13.35,
+    "loyer_centre": 787.14,
+    "loyer_hors_centre": 634.07,
+    "salaire_net": 2773.53
+   },
+   "notes": {
+    "logement": [
+     "Marché locatif très tendu : les contrats « de première main » passent par des files d'attente de plusieurs années. Pour un stage, on loue en sous-location (« andrahand ») via Blocket, Qasa ou des groupes Facebook.",
+     "Arnaques fréquentes : ne paie jamais avant d'avoir visité (même en visio) et signé un contrat.",
+     "Staffanstorp (Kentima) est entre Malmö et Lund : loger à Lund ou Malmö est courant."
+    ],
+    "nourriture": [
+     "Courses proches des prix français. Le midi, le « dagens lunch » (plat du jour avec salade, pain et café) est la formule la moins chère au restaurant.",
+     "Les boissons à plus de 3,5 % d'alcool ne se vendent qu'au Systembolaget, et elles sont chères."
+    ],
+    "transport": [
+     "Abonnement régional (Skånetrafiken dans le sud) ; le vélo est très utilisé en été."
+    ],
+    "quotidien": [
+     "Pays presque sans espèces : la carte bancaire passe partout. L'appli Swish demande un numéro personnel suédois, donc pas pour un stage court.",
+     "Été très lumineux, jours très longs en juin-juillet."
+    ]
+   }
+  },
+  "Allemagne": {
+   "numbeo": "Germany",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Germany&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 15,
+    "fastfood": 11.5,
+    "biere_bar": 4.5,
+    "cappuccino": 3.62,
+    "lait": 1.16,
+    "pain": 1.92,
+    "riz": 3.06,
+    "oeufs": 3.44,
+    "fromage": 12.99,
+    "poulet": 10.46,
+    "pommes": 2.86,
+    "bananes": 1.8,
+    "tomates": 3.8,
+    "pommes_de_terre": 1.34,
+    "ticket": 3.4,
+    "pass_mois": 63,
+    "essence": 1.95,
+    "charges_85m2": 311.19,
+    "forfait_mobile": 16.37,
+    "internet": 42.97,
+    "salle_sport": 41.81,
+    "cinema": 13,
+    "loyer_centre": 826.15,
+    "loyer_hors_centre": 639.02,
+    "salaire_net": 2947.19
+   },
+   "notes": {
+    "logement": [
+     "La colocation (« WG ») est la norme pour un séjour court : cherche sur WG-Gesucht.",
+     "« Kaltmiete » = loyer sans charges, « Warmmiete » = charges comprises. Caution (« Kaution ») souvent de 2 à 3 mois de loyer.",
+     "Déclaration de domicile (« Anmeldung ») à la mairie dans les 14 jours après l'arrivée."
+    ],
+    "nourriture": [
+     "Courses souvent un peu moins chères qu'en France dans les discounters (Aldi, Lidl, Netto). Consigne (« Pfand ») sur les bouteilles et canettes, rendue au magasin."
+    ],
+    "transport": [
+     "Le Deutschlandticket donne accès à tous les transports locaux et trains régionaux du pays pour un forfait mensuel (63 € en 2026 : vérifie le prix 2027)."
+    ],
+    "quotidien": [
+     "Les espèces restent très utilisées : garde un peu de liquide. Magasins fermés le dimanche."
+    ]
+   }
+  },
+  "Autriche": {
+   "numbeo": "Austria",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Austria&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 16,
+    "fastfood": 12,
+    "biere_bar": 5,
+    "cappuccino": 4.17,
+    "lait": 1.52,
+    "pain": 2.44,
+    "riz": 2.12,
+    "oeufs": 4.22,
+    "fromage": 16.57,
+    "poulet": 12.78,
+    "pommes": 2.54,
+    "bananes": 2.07,
+    "tomates": 3.81,
+    "pommes_de_terre": 1.96,
+    "ticket": 3,
+    "pass_mois": 54,
+    "essence": 1.74,
+    "charges_85m2": 310.24,
+    "forfait_mobile": 11.96,
+    "internet": 31.8,
+    "salle_sport": 41.08,
+    "cinema": 12.4,
+    "loyer_centre": 917.37,
+    "loyer_hors_centre": 744.04,
+    "salaire_net": 2899.99
+   },
+   "notes": {
+    "logement": [
+     "Colocation (« WG ») très courante ; caution de 2 à 3 mois. Déclaration de domicile (« Meldezettel ») dans les 3 jours."
+    ],
+    "nourriture": [
+     "Courses un peu plus chères qu'en France (Billa, Spar, Hofer). Menus du midi abordables dans les « Gasthaus »."
+    ],
+    "transport": [
+     "Bons réseaux urbains ; le Klimaticket couvre tous les transports publics du pays à l'année (peu rentable pour 3 mois)."
+    ],
+    "quotidien": [
+     "Magasins fermés le dimanche ; espèces encore courantes."
+    ]
+   }
+  },
+  "Danemark": {
+   "numbeo": "Denmark",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Denmark&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 20.07,
+    "fastfood": 12.71,
+    "biere_bar": 7.36,
+    "cappuccino": 5.78,
+    "lait": 1.83,
+    "pain": 3.15,
+    "riz": 2.15,
+    "oeufs": 4.54,
+    "fromage": 13.46,
+    "poulet": 10.92,
+    "pommes": 2.89,
+    "bananes": 2.76,
+    "tomates": 4.08,
+    "pommes_de_terre": 1.96,
+    "ticket": 3.21,
+    "pass_mois": 80.28,
+    "essence": 2.12,
+    "charges_85m2": 218.8,
+    "forfait_mobile": 16.13,
+    "internet": 38.51,
+    "salle_sport": 41.44,
+    "cinema": 17.39,
+    "loyer_centre": 1022.78,
+    "loyer_hors_centre": 833.34,
+    "salaire_net": 3913.95
+   },
+   "notes": {
+    "logement": [
+     "Marché très tendu à Copenhague et Aarhus. Caution jusqu'à 3 mois de loyer plus le loyer d'avance : prévois de la trésorerie.",
+     "Beaucoup d'annonces frauduleuses : ne paie rien avant d'avoir vu le logement et le contrat."
+    ],
+    "nourriture": [
+     "Restaurants et cafés nettement plus chers qu'en France. Pour les courses, les discounters (Netto, Rema 1000, Lidl) limitent la casse."
+    ],
+    "transport": [
+     "Le vélo est le moyen de transport principal. Carte Rejsekort pour les transports publics."
+    ],
+    "quotidien": [
+     "Paiement par carte partout. L'appli MobilePay est omniprésente."
+    ]
+   }
+  },
+  "Finlande": {
+   "numbeo": "Finland",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Finland&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 15,
+    "fastfood": 11,
+    "biere_bar": 8,
+    "cappuccino": 4.43,
+    "lait": 1.19,
+    "pain": 2.41,
+    "riz": 2.4,
+    "oeufs": 3.06,
+    "fromage": 7.88,
+    "poulet": 12.18,
+    "pommes": 2.33,
+    "bananes": 1.89,
+    "tomates": 3.77,
+    "pommes_de_terre": 1.12,
+    "ticket": 3.2,
+    "pass_mois": 65,
+    "essence": 2.03,
+    "charges_85m2": 174.4,
+    "forfait_mobile": 25.38,
+    "internet": 33.02,
+    "salle_sport": 40.19,
+    "cinema": 16,
+    "loyer_centre": 804.69,
+    "loyer_hors_centre": 642.61,
+    "salaire_net": 2545.89
+   },
+   "notes": {
+    "logement": [
+     "Studios et colocations via les plateformes locales et groupes Facebook ; beaucoup d'immeubles ont un sauna commun."
+    ],
+    "nourriture": [
+     "Courses proches de la France (S-Market, K-Market, Lidl). Le vin et les alcools forts ne se vendent qu'en magasin Alko, chers.",
+     "Les cantines d'entreprise et les « lounas » (déjeuners à prix fixe) sont la formule la plus économique."
+    ],
+    "transport": [
+     "Transports urbains efficaces (HSL à Helsinki), pass mensuel ou appli."
+    ],
+    "quotidien": [
+     "Paiement par carte partout. Été très lumineux."
+    ]
+   }
+  },
+  "Pays-Bas": {
+   "numbeo": "Netherlands",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Netherlands&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 20,
+    "fastfood": 12.5,
+    "biere_bar": 6,
+    "cappuccino": 3.75,
+    "lait": 1.19,
+    "pain": 2.02,
+    "riz": 2.39,
+    "oeufs": 4.29,
+    "fromage": 12.32,
+    "poulet": 12.72,
+    "pommes": 2.4,
+    "bananes": 2.17,
+    "tomates": 3.7,
+    "pommes_de_terre": 1.64,
+    "ticket": 3.5,
+    "pass_mois": 90,
+    "essence": 2.2,
+    "charges_85m2": 260.83,
+    "forfait_mobile": 17.97,
+    "internet": 43.99,
+    "salle_sport": 43.38,
+    "cinema": 14,
+    "loyer_centre": 1502.25,
+    "loyer_hors_centre": 1191.15,
+    "salaire_net": 3342.32
+   },
+   "notes": {
+    "logement": [
+     "Grave pénurie de logements : loyers parmi les plus élevés d'Europe et offres rares. Commence tôt et méfie-toi des arnaques (jamais d'argent avant la visite et le contrat).",
+     "Certains propriétaires exigent une inscription à la commune pour obtenir un numéro BSN."
+    ],
+    "nourriture": [
+     "Courses proches de la France (Albert Heijn, Jumbo, Lidl). Le midi, on apporte souvent son sandwich."
+    ],
+    "transport": [
+     "Le vélo est indispensable : achète-en un d'occasion (environ 100 €). Le train est cher ; la carte OV-chipkaart sert pour tous les transports."
+    ],
+    "quotidien": [
+     "Certaines boutiques n'acceptent pas les cartes de crédit, seulement les cartes de débit : vérifie ta carte."
+    ]
+   }
+  },
+  "Slovaquie": {
+   "numbeo": "Slovakia",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Slovakia&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 8,
+    "fastfood": 8,
+    "biere_bar": 2,
+    "cappuccino": 2.58,
+    "lait": 0.95,
+    "pain": 1.41,
+    "riz": 1.75,
+    "oeufs": 3.51,
+    "fromage": 12.08,
+    "poulet": 6.78,
+    "pommes": 1.75,
+    "bananes": 1.74,
+    "tomates": 3.93,
+    "pommes_de_terre": 1.27,
+    "ticket": 1.1,
+    "pass_mois": 30,
+    "essence": 1.65,
+    "charges_85m2": 236.49,
+    "forfait_mobile": 21.18,
+    "internet": 18.32,
+    "salle_sport": 43.47,
+    "cinema": 8.1,
+    "loyer_centre": 641.01,
+    "loyer_hors_centre": 521.26,
+    "salaire_net": 1190.22
+   },
+   "notes": {
+    "logement": [
+     "Loyers plus bas qu'en France, surtout hors de Bratislava."
+    ],
+    "nourriture": [
+     "Restaurants bien moins chers ; le « menu du midi » (obedové menu) est très économique."
+    ],
+    "transport": [
+     "Transports publics bon marché."
+    ],
+    "quotidien": [
+     "L'anglais est moins parlé hors de Bratislava : quelques mots de slovaque aident."
+    ]
+   }
+  },
+  "Slovénie": {
+   "numbeo": "Slovenia",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Slovenia&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 12,
+    "fastfood": 8,
+    "biere_bar": 3,
+    "cappuccino": 2.22,
+    "lait": 1.25,
+    "pain": 1.9,
+    "riz": 2.54,
+    "oeufs": 3.38,
+    "fromage": 12.96,
+    "poulet": 8.82,
+    "pommes": 1.9,
+    "bananes": 1.56,
+    "tomates": 2.94,
+    "pommes_de_terre": 1.15,
+    "ticket": 1.5,
+    "pass_mois": 37,
+    "essence": 1.55,
+    "charges_85m2": 251.09,
+    "forfait_mobile": 12.98,
+    "internet": 33.24,
+    "salle_sport": 48.63,
+    "cinema": 9,
+    "loyer_centre": 683.64,
+    "loyer_hors_centre": 581.34,
+    "salaire_net": 1578.12
+   },
+   "notes": {
+    "logement": [
+     "Loyers modérés, mais marché tendu à Ljubljana pendant l'année universitaire. L'été (ton stage) est plus calme."
+    ],
+    "nourriture": [
+     "Menus du midi bon marché dans beaucoup de restaurants ; courses proches de la France."
+    ],
+    "transport": [
+     "Bus urbains et vélo à Ljubljana ; voiture utile pour sortir des villes."
+    ],
+    "quotidien": [
+     "L'anglais est bien parlé. Euro, pas de change."
+    ]
+   }
+  },
+  "Norvège": {
+   "numbeo": "Norway",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Norway&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 20.5,
+    "fastfood": 13.98,
+    "biere_bar": 10.25,
+    "cappuccino": 4.9,
+    "lait": 2.18,
+    "pain": 3.32,
+    "riz": 3.27,
+    "oeufs": 4.69,
+    "fromage": 12.06,
+    "poulet": 14.6,
+    "pommes": 3.3,
+    "bananes": 2.49,
+    "tomates": 4.6,
+    "pommes_de_terre": 2.36,
+    "ticket": 4.19,
+    "pass_mois": 72.45,
+    "essence": 2.08,
+    "charges_85m2": 257.48,
+    "forfait_mobile": 31.18,
+    "internet": 71.81,
+    "salle_sport": 46.56,
+    "cinema": 16.31,
+    "loyer_centre": 1290.95,
+    "loyer_hors_centre": 1008.76,
+    "salaire_net": 3928.92
+   },
+   "notes": {
+    "logement": [
+     "Loyers élevés ; annonces sur Finn.no. Caution (« depositum ») jusqu'à 3 mois de loyer."
+    ],
+    "nourriture": [
+     "Courses et restaurants nettement plus chers qu'en France. Le vin et les alcools forts ne se vendent qu'au Vinmonopolet, très chers."
+    ],
+    "transport": [
+     "Transports chers ; regarde les pass mensuels locaux."
+    ],
+    "quotidien": [
+     "Hors UE mais dans l'Espace économique européen : ta carte européenne d'assurance maladie fonctionne. Couronne norvégienne : prends une carte sans frais à l'étranger."
+    ]
+   }
+  },
+  "Royaume-Uni": {
+   "numbeo": "United+Kingdom",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+Kingdom&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 19.16,
+    "fastfood": 9.58,
+    "biere_bar": 5.99,
+    "cappuccino": 4.33,
+    "lait": 1.5,
+    "pain": 1.53,
+    "riz": 1.98,
+    "oeufs": 3.71,
+    "fromage": 8.72,
+    "poulet": 8.19,
+    "pommes": 2.71,
+    "bananes": 1.49,
+    "tomates": 3.09,
+    "pommes_de_terre": 1.61,
+    "ticket": 3.59,
+    "pass_mois": 95.82,
+    "essence": 1.81,
+    "charges_85m2": 295.14,
+    "forfait_mobile": 13.47,
+    "internet": 36.63,
+    "salle_sport": 39.43,
+    "cinema": 12.58,
+    "loyer_centre": 1225.78,
+    "loyer_hors_centre": 983.29,
+    "salaire_net": 3311.48
+   },
+   "notes": {
+    "logement": [
+     "Loyers élevés, surtout à Londres. Les charges (« bills ») et la taxe d'habitation locale (« council tax ») s'ajoutent souvent : demande si c'est « bills included ».",
+     "Colocation via SpareRoom ; agences sur Rightmove."
+    ],
+    "nourriture": [
+     "Courses comparables à la France (Tesco, Sainsbury's, Aldi, Lidl). Le « meal deal » du midi (sandwich, boisson, snack) est la formule la moins chère.",
+     "Restaurants et pubs plus chers."
+    ],
+    "transport": [
+     "Les transports sont chers, surtout le train. La « 16-25 Railcard » donne environ un tiers de réduction sur les billets."
+    ],
+    "quotidien": [
+     "Livre sterling (carte sans frais conseillée), prises électriques différentes (type G), conduite à gauche.",
+     "Un visa est nécessaire pour un stage : ses frais sont à ajouter au budget."
+    ]
+   }
+  },
+  "États-Unis": {
+   "numbeo": "United+States",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=United+States&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 18.32,
+    "fastfood": 10.99,
+    "biere_bar": 5.5,
+    "cappuccino": 5.04,
+    "lait": 0.97,
+    "pain": 3.35,
+    "riz": 4.2,
+    "oeufs": 3.92,
+    "fromage": 11.9,
+    "poulet": 11.38,
+    "pommes": 4.85,
+    "bananes": 1.54,
+    "tomates": 4.52,
+    "pommes_de_terre": 2.65,
+    "ticket": 1.83,
+    "pass_mois": 54.97,
+    "essence": 0.97,
+    "charges_85m2": 203.51,
+    "forfait_mobile": 39.63,
+    "internet": 56.2,
+    "salle_sport": 41.96,
+    "cinema": 13.74,
+    "loyer_centre": 1528.04,
+    "loyer_hors_centre": 1216.32,
+    "salaire_net": 3938.33
+   },
+   "notes": {
+    "logement": [
+     "Loyers très élevés dans les grandes villes. Hors des centres, la voiture est souvent indispensable, ce qui ajoute location, assurance et essence."
+    ],
+    "nourriture": [
+     "Les prix affichés sont hors taxes : la taxe de vente s'ajoute en caisse. Au restaurant, le pourboire de 15 à 20 % est attendu."
+    ],
+    "transport": [
+     "Louer une voiture avant 25 ans coûte nettement plus cher (surcharge « jeune conducteur »)."
+    ],
+    "quotidien": [
+     "Les soins sont très chers : une assurance santé est indispensable, et le visa J-1 en impose une avec des garanties minimales.",
+     "Le visa J-1 a un coût (organisme sponsor, frais consulaires, taxe SEVIS) : à ajouter au budget. Prises type A, 110 V."
+    ]
+   }
+  },
+  "Malaisie": {
+   "numbeo": "Malaysia",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Malaysia&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 3.33,
+    "fastfood": 4.44,
+    "biere_bar": 3.33,
+    "cappuccino": 2.57,
+    "lait": 1.7,
+    "pain": 0.96,
+    "riz": 1.32,
+    "oeufs": 1.94,
+    "fromage": 12.01,
+    "poulet": 3.74,
+    "pommes": 2.76,
+    "bananes": 1.48,
+    "tomates": 1.41,
+    "pommes_de_terre": 1.08,
+    "ticket": 0.67,
+    "pass_mois": 11.11,
+    "essence": 0.64,
+    "charges_85m2": 47.14,
+    "forfait_mobile": 7.39,
+    "internet": 22.73,
+    "salle_sport": 32.43,
+    "cinema": 4.44,
+    "loyer_centre": 408.1,
+    "loyer_hors_centre": 270.63,
+    "salaire_net": 851.48
+   },
+   "notes": {
+    "logement": [
+     "Les condos (appartements avec piscine et salle de sport) sont abordables. Annonces sur PropertyGuru, iProperty ou des groupes Facebook ; caution courante de 2 mois plus 1 mois pour les charges.",
+     "Batu Kawan (Beckhoff, PC Group) est sur le continent face à l'île de Penang : vérifie le trajet jusqu'au travail."
+    ],
+    "nourriture": [
+     "La cuisine de rue (« hawker », « mamak ») est très bon marché. Les produits importés (fromage, vin) et l'alcool sont chers à cause des taxes."
+    ],
+    "transport": [
+     "L'appli Grab (VTC) est peu chère et très utilisée ; les transports publics sont limités hors Kuala Lumpur."
+    ],
+    "quotidien": [
+     "Climat tropical chaud et humide toute l'année. L'anglais est largement parlé. Prises type G.",
+     "Prévois les frais de visa ou de permis de stage."
+    ]
+   }
+  },
+  "Thaïlande": {
+   "numbeo": "Thailand",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Thailand&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 2.71,
+    "fastfood": 5.96,
+    "biere_bar": 2.17,
+    "cappuccino": 1.87,
+    "lait": 1.58,
+    "pain": 1.26,
+    "riz": 1.16,
+    "oeufs": 1.92,
+    "fromage": 14.91,
+    "poulet": 2.73,
+    "pommes": 2.66,
+    "bananes": 1.16,
+    "tomates": 1.63,
+    "pommes_de_terre": 1.32,
+    "ticket": 0.81,
+    "pass_mois": 32.5,
+    "essence": 1.25,
+    "charges_85m2": 72.73,
+    "forfait_mobile": 10.17,
+    "internet": 15.57,
+    "salle_sport": 48.42,
+    "cinema": 5.96,
+    "loyer_centre": 455.08,
+    "loyer_hors_centre": 283.78,
+    "salaire_net": 513.14
+   },
+   "notes": {
+    "logement": [
+     "Condos et appartements avec services bon marché hors centre de Bangkok ; caution d'1 à 2 mois."
+    ],
+    "nourriture": [
+     "La cuisine de rue est très bon marché ; les produits importés (fromage, vin) coûtent plus cher qu'en France."
+    ],
+    "transport": [
+     "À Bangkok : métro aérien BTS et métro MRT. Ailleurs : Grab, Bolt ou motos-taxis."
+    ],
+    "quotidien": [
+     "Saison des pluies de juin à octobre, pile pendant ton stage. L'eau du robinet n'est pas potable. L'anglais est peu parlé hors du milieu professionnel.",
+     "Prévois les frais de visa et de permis de travail."
+    ]
+   }
+  },
+  "Belgique": {
+   "numbeo": "Belgium",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Belgium&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 20,
+    "fastfood": 12,
+    "biere_bar": 5,
+    "cappuccino": 3.75,
+    "lait": 1.15,
+    "pain": 2.25,
+    "riz": 2.08,
+    "oeufs": 3.66,
+    "fromage": 13.85,
+    "poulet": 10.79,
+    "pommes": 2.49,
+    "bananes": 2.12,
+    "tomates": 3,
+    "pommes_de_terre": 2.08,
+    "ticket": 3,
+    "pass_mois": 55,
+    "essence": 1.79,
+    "charges_85m2": 226.27,
+    "forfait_mobile": 17.32,
+    "internet": 46.97,
+    "salle_sport": 37.34,
+    "cinema": 13.8,
+    "loyer_centre": 896.07,
+    "loyer_hors_centre": 783.95,
+    "salaire_net": 2821.24
+   },
+   "notes": {
+    "logement": [
+     "Bruxelles et Anvers sont plus chères que Liège. Dans les villes étudiantes, les « kots » (chambres) se libèrent l'été. Annonces sur Immoweb ; caution de 2 mois maximum, bloquée sur un compte."
+    ],
+    "nourriture": [
+     "Courses un peu plus chères qu'en France (Delhaize, Colruyt, Aldi, Lidl)."
+    ],
+    "transport": [
+     "Bus et trams selon la région (STIB à Bruxelles, De Lijn en Flandre, TEC en Wallonie) ; trains SNCB avec tarifs jeunes."
+    ],
+    "quotidien": [
+     "On parle français en Wallonie et à Bruxelles, néerlandais en Flandre (Anvers, où est Contec)."
+    ]
+   }
+  },
+  "Irlande": {
+   "numbeo": "Ireland",
+   "lien": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Ireland&displayCurrency=EUR",
+   "maj": "2026-11-30",
+   "prix": {
+    "resto_pas_cher": 20,
+    "fastfood": 11.5,
+    "biere_bar": 6,
+    "cappuccino": 4,
+    "lait": 1.4,
+    "pain": 1.99,
+    "riz": 1.75,
+    "oeufs": 4,
+    "fromage": 10.46,
+    "poulet": 10.37,
+    "pommes": 2.78,
+    "bananes": 2.03,
+    "tomates": 4.09,
+    "pommes_de_terre": 1.9,
+    "ticket": 2,
+    "pass_mois": 86.96,
+    "essence": 1.83,
+    "charges_85m2": 241.81,
+    "forfait_mobile": 18.86,
+    "internet": 49.14,
+    "salle_sport": 51.56,
+    "cinema": 12.5,
+    "loyer_centre": 1639.37,
+    "loyer_hors_centre": 1402.34,
+    "salaire_net": 3117.85
+   },
+   "notes": {
+    "logement": [
+     "Crise du logement très forte : loyers parmi les plus élevés d'Europe, offres rares, arnaques fréquentes. Annonces sur Daft.ie.",
+     "Listowel (Kinisla) est une petite ville du comté de Kerry : loyers plus bas que Dublin, mais une voiture est souvent nécessaire."
+    ],
+    "nourriture": [
+     "Courses comparables à la France (Tesco, Dunnes, Aldi, Lidl) ; pubs et restaurants plus chers."
+    ],
+    "transport": [
+     "Carte Leap à Dublin ; très peu de transports en zone rurale."
+    ],
+    "quotidien": [
+     "Euro, prises type G, conduite à gauche."
+    ]
+   }
+  }
+ }
+}

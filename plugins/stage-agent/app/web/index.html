@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="jeton" content="__JETON__">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("stage-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<title>Stage Agent</title>
+<meta name="theme-color" content="#5b5bd6">
+<meta name="apple-mobile-web-app-title" content="Stage Agent">
+<link rel="manifest" href="/web/manifest.webmanifest">
+<link rel="icon" href="/web/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/web/apple-touch-icon.png">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="contenu" id="main">
+    <div class="vide" style="padding-top:120px">Chargement…</div>
+  </main>
+</div>
+
+<div class="barre-sauver" id="barre-sauver" role="region" aria-label="Modifications du profil">
+  <span>Modifications non enregistrées</span>
+  <button class="btn fantome" id="btn-annuler" type="button">Annuler</button>
+  <button class="btn primaire" id="btn-sauver" type="button">Enregistrer</button>
+</div>
+
+<dialog id="dlg" aria-modal="true"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Stage Agent",
+  "short_name": "Stage Agent",
+  "description": "Candidatures de stage à l'étranger : l'agent prépare, tu confirmes l'envoi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0e",
+  "theme_color": "#5b5bd6",
+  "lang": "fr",
+  "icons": [
+    { "src": "/web/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/web/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/web/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

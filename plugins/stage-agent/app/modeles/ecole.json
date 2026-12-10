@@ -1,0 +1,9 @@
+{
+ "nom": "ECAM Louis de Broglie",
+ "domaine": "ecam-ldb.com",
+ "microsoft": {
+  "client_id": "",
+  "tenant": "ecam-ldb.com",
+  "note": "Identifiant d'application (Client ID) à recevoir du service informatique de l'école, puis à copier ici une seule fois pour toute la classe."
+ }
+}

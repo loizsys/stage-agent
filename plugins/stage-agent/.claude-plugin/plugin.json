@@ -1,0 +1,8 @@
+{
+  "name": "stage-agent",
+  "description": "Recherche de stages à l'étranger pour la classe : pistes, lettres, suivi des candidatures, réponses, entretiens et départ. Rien ne part sans le clic de l'élève.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Classe"
+  }
+}

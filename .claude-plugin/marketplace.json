@@ -1,0 +1,14 @@
+{
+  "name": "stage-agent",
+  "description": "Stage Agent — outils de la classe",
+  "owner": {
+    "name": "Classe"
+  },
+  "plugins": [
+    {
+      "name": "stage-agent",
+      "source": "./plugins/stage-agent",
+      "description": "Recherche de stages à l'étranger pour la classe : pistes, lettres, suivi des candidatures, réponses, entretiens et départ. Rien ne part sans le clic de l'élève."
+    }
+  ]
+}
