@@ -21,6 +21,10 @@ Il te faut : l'application Claude (claude.com/download) avec un abonnement qui d
 - **Ajouter** › **Ajouter un marketplace** › colle `loizsys/stage-agent` › valide.
 - **Stage Agent** apparaît dans la liste : ouvre-le et clique **Ajouter**.
 
+**Sur Windows**, l'application n'a pas (encore) le bouton « Ajouter un marketplace » : fais cette étape
+dans un **navigateur**, sur https://claude.ai/customize/plugins, connecté avec le même compte Claude. Le
+plugin est lié à ton compte et arrive tout seul dans l'application (ferme-la et rouvre-la si besoin).
+
 *Autre méthode* : dans une conversation de l'onglet Code, envoie `/plugin marketplace add loizsys/stage-agent`,
 puis `/plugin install stage-agent@stage-agent`.
 

@@ -24,6 +24,8 @@ le catalogue `loizsys/stage-agent` n'est pas ajouté. Guide-le :
 2. bouton **Ajouter** (*Add*) › **Ajouter un marketplace** (*Add marketplace*) ;
 3. coller `loizsys/stage-agent` et valider ;
 4. **Stage Agent** apparaît dans la liste : l'ouvrir et cliquer **Ajouter** (*Add*).
+Sur Windows, l'application n'a pas toujours le bouton « Ajouter un marketplace » : fais-lui faire ces
+étapes dans un navigateur, sur https://claude.ai/customize/plugins (même compte Claude).
 Le plugin est alors lié à son compte Claude. Dans l'onglet Code, il se charge à la conversation
 suivante (ou après `/reload-plugins`).
 
