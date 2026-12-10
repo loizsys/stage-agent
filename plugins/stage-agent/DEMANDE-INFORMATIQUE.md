@@ -27,4 +27,4 @@
 
 Une fois le Client ID reçu : le copier dans `app/modeles/ecole.json` (champ `client_id`), reconstruire
 et republier le plugin. Toute la classe en profite à la mise à jour suivante. En attendant, un élève
-peut aussi le coller dans sa propre config (`MS_CLIENT_ID=` dans `donnees/config.env`).
+peut aussi le coller dans sa propre config (`MS_CLIENT_ID=` dans le fichier `config.env` du dossier privé : `stage dossier --prive` l'affiche).

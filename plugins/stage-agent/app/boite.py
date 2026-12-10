@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Relève des réponses aux candidatures dans Gmail (IMAP, LECTURE SEULE).
 
-- Utilise le même mot de passe d'application que l'envoi (agent/config.env).
+- Utilise le même mot de passe d'application que l'envoi (dossier privé de l'app).
 - Ne lit que les messages arrivés depuis le premier envoi, et ne garde QUE ceux qui se rattachent
   à une candidature (fil de discussion, domaine de l'adresse, nom de l'entreprise). Le reste de la
   boîte n'est jamais enregistré.

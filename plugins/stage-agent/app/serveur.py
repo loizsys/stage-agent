@@ -3,7 +3,7 @@
 
 C'est le SEUL composant qui envoie des mails, et uniquement quand l'élève clique
 « Confirmer l'envoi » sur une candidature. Envoi via Gmail (SMTP) avec un mot de
-passe d'application enregistré dans agent/config.env (depuis la page Réglages).
+passe d'application enregistré dans le dossier privé de l'app (depuis la page Réglages).
 Le même mot de passe sert à relever les réponses (IMAP, lecture seule, voir boite.py)
 toutes les 15 minutes, dans un thread de fond.
 

@@ -63,6 +63,11 @@ def _modele():
     chemin, perso = L.gabarit()
     print(f"(Modèle {'personnel' if perso else 'générique'} : {chemin})\n")
     print(R.texte_docx(chemin))
+    if os.path.isfile(L.MA_LETTRE):
+        print("\n----- Lettre écrite par l'élève (documents/ma-lettre.docx) -----")
+        print("Sa police et ses marges sont reprises automatiquement. Inspire-toi de son ton et des faits qu'elle")
+        print("contient (s'ils sont aussi dans le CV) ; ne recopie jamais ses phrases d'une entreprise à l'autre.\n")
+        print(R.texte_docx(L.MA_LETTRE))
 
 
 def _profil(args):
@@ -120,7 +125,7 @@ if __name__ == "__main__":
     elif outil == "modele":
         _modele()
     elif outil == "dossier":
-        print(C.ESPACE)
+        print(C.PRIVE if "--prive" in reste else C.ESPACE)
     elif outil == "installer":
         _installer(reste)
     elif outil == "commande":

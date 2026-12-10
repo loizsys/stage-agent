@@ -44,12 +44,76 @@ NB_PARAGRAPHES_GABARIT = 25
 
 
 
+def _structure_ok(chemin):
+    try:
+        with zipfile.ZipFile(chemin) as z:
+            _paragraphes(z.read("word/document.xml").decode("utf-8"))
+        return True
+    except Exception:
+        return False
+
+
 def gabarit():
-    """(chemin, personnel?) du modèle de lettre : celui de l'élève s'il en a un, sinon le modèle générique."""
+    """(chemin, personnel?) du modèle de lettre. Un modèle personnel (documents/modele-lettre.docx) n'est
+    utilisé que s'il a exactement la structure attendue ; sinon, modèle générique (jamais d'échec)."""
     perso = os.path.join(C.DOCUMENTS, "modele-lettre.docx")
-    if os.path.isfile(perso):
+    if os.path.isfile(perso) and _structure_ok(perso):
         return perso, True
     return os.path.join(C.MODELES, "modele-lettre.docx"), False
+
+
+MA_LETTRE = os.path.join(C.DOCUMENTS, "ma-lettre.docx")
+
+
+def style_eleve():
+    """Police, taille et marges de la lettre que l'élève a fournie (documents/ma-lettre.docx), bornées
+    pour que la lettre tienne toujours sur une page. {} si pas de lettre ou illisible."""
+    if not os.path.isfile(MA_LETTRE):
+        return {}
+    try:
+        with zipfile.ZipFile(MA_LETTRE) as z:
+            doc = z.read("word/document.xml").decode("utf-8", "replace")
+            styles = z.read("word/styles.xml").decode("utf-8", "replace") if "word/styles.xml" in z.namelist() else ""
+    except Exception:
+        return {}
+    style = {}
+    polices = re.findall(r'<w:rFonts [^>]*w:ascii="([^"]+)"', doc)
+    if not polices:
+        polices = re.findall(r'<w:rPrDefault>.*?<w:rFonts [^>]*w:ascii="([^"]+)"', styles, re.S)
+    if polices:
+        police = max(set(polices), key=polices.count)
+        if re.fullmatch(r"[A-Za-z0-9 \-]{2,40}", police):
+            style["police"] = police
+    tailles = [int(t) for t in re.findall(r'<w:sz w:val="(\d+)"/>', doc)]
+    if not tailles:
+        tailles = [int(t) for t in re.findall(r'<w:rPrDefault>.*?<w:sz w:val="(\d+)"', styles, re.S)]
+    if tailles:
+        style["taille"] = min(24, max(20, max(set(tailles), key=tailles.count)))   # 10 à 12 pt
+    m = re.search(r"<w:pgMar ([^>]*)/>", doc)
+    if m:
+        a = dict(re.findall(r'w:(top|bottom|left|right)="(\d+)"', m.group(1)))
+        if len(a) == 4:
+            style["marges"] = {"top": min(1134, max(567, int(a["top"]))), "bottom": min(1134, max(567, int(a["bottom"]))),
+                               "left": min(1417, max(567, int(a["left"]))), "right": min(1417, max(567, int(a["right"])))}
+    return style
+
+
+def _appliquer_style(xml, styles_xml, style):
+    if style.get("taille"):
+        xml = re.sub(r'<w:sz w:val="\d+"/>', f'<w:sz w:val="{style["taille"]}"/>', xml)
+        xml = re.sub(r'<w:szCs w:val="\d+"/>', f'<w:szCs w:val="{style["taille"]}"/>', xml)
+    if style.get("marges"):
+        mg = style["marges"]
+        xml = re.sub(r'(<w:pgMar [^>]*?)w:top="\d+"', rf'\1w:top="{mg["top"]}"', xml)
+        xml = re.sub(r'(<w:pgMar [^>]*?)w:bottom="\d+"', rf'\1w:bottom="{mg["bottom"]}"', xml)
+        xml = re.sub(r'(<w:pgMar [^>]*?)w:left="\d+"', rf'\1w:left="{mg["left"]}"', xml)
+        xml = re.sub(r'(<w:pgMar [^>]*?)w:right="\d+"', rf'\1w:right="{mg["right"]}"', xml)
+    if style.get("police") and styles_xml:
+        f = escape(style["police"], {'"': "&quot;"})
+        styles_xml = re.sub(r'(<w:rPrDefault>.*?<w:rFonts )[^>]*/>',
+                            lambda m: m.group(1) + f'w:ascii="{f}" w:eastAsia="{f}" w:hAnsi="{f}" w:cs="{f}"/>',
+                            styles_xml, count=1, flags=re.S)
+    return xml, styles_xml
 
 
 def candidat():
@@ -130,6 +194,13 @@ def generer_docx(contenu, sortie, cand=None):
         nouveau.append(vide)  # pas de signature fournie
 
     xml_final = tete + "".join(nouveau) + queue
+    if not personnel:
+        style = style_eleve()
+        if style:
+            styles_xml = autres.get("word/styles.xml", b"").decode("utf-8")
+            xml_final, styles_xml = _appliquer_style(xml_final, styles_xml, style)
+            if styles_xml:
+                autres["word/styles.xml"] = styles_xml.encode("utf-8")
     os.makedirs(os.path.dirname(os.path.abspath(sortie)), exist_ok=True)
     with zipfile.ZipFile(sortie, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", autres.pop("[Content_Types].xml"))
@@ -215,9 +286,11 @@ def _libreoffice(docx, pdf):
 
 
 def moteurs_pdf():
-    """Moteurs disponibles, dans l'ordre essayé (STAGE_AGENT_PDF=libreoffice|word pour forcer)."""
+    """Moteurs disponibles, dans l'ordre essayé (STAGE_AGENT_PDF=libreoffice|word pour forcer, aucun pour ne pas convertir)."""
     ordre = [("word", _word_mac if C.MAC else _word_windows), ("libreoffice", _libreoffice)]
     force = os.environ.get("STAGE_AGENT_PDF", "").lower()
+    if force == "aucun":      # tests automatiques : pas de conversion
+        return []
     if force:
         ordre = [m for m in ordre if m[0] == force] or ordre
     return ordre

@@ -41,7 +41,6 @@ ESPACE = _espace()
 DONNEES = os.path.join(ESPACE, "donnees")
 CANDIDATURES = os.path.join(ESPACE, "candidatures")
 DOCUMENTS = os.path.join(ESPACE, "documents")
-CONFIG = os.path.join(DONNEES, "config.env")
 MODELES = os.path.join(CODE, "modeles")   # fichiers fournis avec le plugin (modèle de lettre générique…)
 
 
@@ -56,16 +55,39 @@ def dossier_application():
     return os.path.join(base, "StageAgent")
 
 
+def dossier_prive():
+    """Dossier des secrets (config de messagerie, jeton Microsoft) : jamais dans Documents (souvent
+    synchronisé avec OneDrive ou iCloud), jamais sauvegardé ni partagé."""
+    if WINDOWS:
+        base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~\\AppData\\Local")
+        return os.path.join(base, "StageAgent", "prive")
+    return os.path.join(dossier_application(), "prive")
+
+
+PRIVE = dossier_prive()
+CONFIG = os.path.join(PRIVE, "config.env")
+JETON_MS = os.path.join(PRIVE, "microsoft.json")
+
+
 def preparer_espace():
-    """Crée les dossiers de l'espace de travail et migre l'ancienne config (agent/config.env)."""
+    """Crée les dossiers de l'espace de travail et range les secrets dans le dossier privé
+    (migration des anciennes versions : agent/config.env, donnees/config.env, donnees/microsoft.json)."""
     for d in (DONNEES, CANDIDATURES, DOCUMENTS, os.path.join(DONNEES, "a_ajouter"),
               os.path.join(DONNEES, "comptes-rendus")):
         os.makedirs(d, exist_ok=True)
-    ancienne = os.path.join(CODE, "config.env")
-    if os.path.isfile(ancienne) and not os.path.isfile(CONFIG):
-        shutil.move(ancienne, CONFIG)
-        if not WINDOWS:
-            os.chmod(CONFIG, 0o600)
+    os.makedirs(PRIVE, exist_ok=True)
+    if not WINDOWS:
+        os.chmod(PRIVE, 0o700)
+    for ancien, nouveau in ((os.path.join(CODE, "config.env"), CONFIG),
+                            (os.path.join(DONNEES, "config.env"), CONFIG),
+                            (os.path.join(DONNEES, "microsoft.json"), JETON_MS)):
+        if os.path.isfile(ancien):
+            if os.path.isfile(nouveau):
+                os.remove(ancien)          # le dossier privé fait foi
+            else:
+                shutil.move(ancien, nouveau)
+                if not WINDOWS:
+                    os.chmod(nouveau, 0o600)
 
 
 def relatif(chemin):

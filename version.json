@@ -1,8 +1,10 @@
 {
-  "version": "1.0.3",
+  "version": "1.1.0",
   "date": "2026-12-10",
   "nouveautes": [
-    "Bouton « Vérifier les mises à jour » dans Réglages",
-    "Les nouvelles versions sont détectées en une heure au plus"
+    "Mots de passe et accès de messagerie rangés hors de Documents (plus de synchronisation OneDrive/iCloud, jamais sauvegardés)",
+    "Ta propre lettre de motivation, si tu en as une : sa police et ses marges sont reprises",
+    "5 candidatures par recherche par défaut, pour ménager ton abonnement Claude",
+    "Tests automatiques avant chaque version"
   ]
 }

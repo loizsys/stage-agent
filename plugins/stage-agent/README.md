@@ -51,6 +51,15 @@ puis `/plugin install stage-agent@stage-agent`.
 Les boutons de l'application (« Lancer une recherche », « Préparer l'entretien »…) copient aussi la
 demande : il suffit de la coller dans Claude.
 
+## Ce que ça consomme
+
+Stage Agent utilise **ton abonnement Claude**, comme une conversation normale. Une session de
+recherche complète (recherche web, vérifications, lettres) est longue : avec un abonnement Pro, elle
+peut prendre une bonne part de ta limite d'usage du moment. Conseils :
+- une recherche par jour suffit (la recherche automatique du matin, ou le bouton « Lancer une recherche ») ;
+- 5 candidatures par session par défaut : la qualité compte plus que le volume (réglable dans Profil) ;
+- si tu atteins ta limite, la recherche reprendra la fois suivante : rien n'est perdu.
+
 ## Messagerie
 
 Dans l'application, page **Réglages › Messagerie** :

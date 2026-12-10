@@ -1535,7 +1535,7 @@ function carteMessagerie() {
           h("label", { class: "champ" }, h("span", {}, "Adresse Gmail"), adresse),
           h("label", { class: "champ" }, h("span", {}, "Mot de passe d'application"), mdp),
           h("div", {}, h("button", { class: "btn primaire", onclick: e => faire(e.currentTarget, () => api("/api/gmail/connecter", { adresse: adresse.value, mot_de_passe: mdp.value }), "Gmail connecté : l'envoi en un clic est actif") }, ic("cle"), "Tester et connecter")),
-          h("small", { style: { color: "var(--muted)" } }, "Stocké uniquement sur ton ordinateur, dans ton dossier Stage Agent (donnees/config.env).")));
+          h("small", { style: { color: "var(--muted)" } }, "Stocké uniquement sur ton ordinateur, dans un dossier privé de l'app (jamais dans Documents, jamais sauvegardé).")));
 
   const panneaux = {
     microsoft: panneauMs, gmail: panneauGmail,

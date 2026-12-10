@@ -47,13 +47,18 @@ Demande l'accord de l'élève avant d'installer un logiciel. Ne demande jamais d
 7. **Fiche candidat** : écris `donnees/candidat.md` (modèle ci-dessous) **uniquement avec des faits du
    CV** et ce que l'élève te dit. Note le niveau exact de chaque langue (pas de « courant » s'il n'est
    pas écrit).
-8. **Signature (facultatif)** : s'il a une image de sa signature, copie-la en `documents/signature.png`.
+8. **Sa lettre et sa signature (facultatif)** : demande-lui s'il a déjà écrit une lettre de motivation
+   en Word. Si oui, copie-la en `documents/ma-lettre.docx` : Stage Agent reprend sa police et ses
+   marges, et tu t'inspires de son ton. Sinon, pas de problème : le modèle fourni est utilisé. S'il a
+   une image de sa signature, copie-la en `documents/signature.png`. Ne lui demande pas plus.
 9. **Ouvrir l'application** : `stage ouvrir`. Montre-lui la page Profil, puis Réglages › Messagerie
    (« Compte de l'école » si l'école l'a activé, sinon « Manuel »).
 10. **Recherche quotidienne (à proposer systématiquement)** : explique que Claude peut chercher de
     nouvelles offres tout seul chaque matin, sans rien envoyer, tant que l'application Claude est
     ouverte (sinon la recherche se fait à la prochaine ouverture). Demande s'il la veut et à quelle heure
-    (8 h par défaut). S'il accepte :
+    (8 h par défaut). Préviens-le qu'une recherche utilise une bonne part de sa limite d'usage
+    Claude du moment (surtout avec un abonnement Pro) : c'est pour ça qu'une seule par jour suffit.
+    S'il accepte :
     - si tu as un outil pour créer une tâche planifiée, crée « Recherche Stage Agent », tous les jours à
       l'heure choisie, avec pour consigne exacte : « Utilise la skill stage-agent:recherche (session de
       recherche Stage Agent complète, n'envoie rien). » (installation simple sans plugin : « Lis

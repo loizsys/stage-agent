@@ -2,7 +2,7 @@
 """Sauvegarde quotidienne de Stage Agent (données, lettres, documents) dans un zip.
 
 Dossier : ~/Library/Application Support/StageAgent/sauvegardes/ (les 14 dernières sont gardées).
-Le mot de passe d'application (agent/config.env) n'est JAMAIS sauvegardé.
+Les secrets (config de messagerie, jeton Microsoft) sont dans un dossier privé et ne sont JAMAIS sauvegardés.
 
     python3 agent/sauvegarde.py            crée la sauvegarde du jour si elle n'existe pas
     python3 agent/sauvegarde.py restaurer <fichier.zip>   restaure (l'état actuel est d'abord sauvegardé)
@@ -41,7 +41,7 @@ def creer(forcer=False, suffixe=""):
             for d in CONTENU:
                 for racine, _, fichiers in os.walk(os.path.join(R.RACINE, d)):
                     for f in fichiers:
-                        if f.endswith((".lock", ".tmp")) or f.startswith("."):
+                        if f.endswith((".lock", ".tmp")) or f.startswith(".") or f in ("config.env", "microsoft.json"):
                             continue
                         chemin = os.path.join(racine, f)
                         z.write(chemin, os.path.relpath(chemin, R.RACINE))

@@ -30,7 +30,7 @@ from email.utils import formatdate, make_msgid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chemins as C  # noqa: E402
 
-JETON_MS = os.path.join(C.DONNEES, "microsoft.json")
+JETON_MS = C.JETON_MS
 ECOLE = os.path.join(C.MODELES, "ecole.json")
 GRAPH = "https://graph.microsoft.com/v1.0"
 PORTEES = "offline_access User.Read Mail.Send Mail.Read"
@@ -42,7 +42,7 @@ class ErreurMessagerie(Exception):
     pass
 
 
-# ---------------------------------------------------------------- configuration (donnees/config.env)
+# ---------------------------------------------------------------- configuration (dossier privé, hors de Documents)
 
 def lire_config():
     conf = {"FOURNISSEUR": "", "GMAIL_ADRESSE": "", "GMAIL_MOT_DE_PASSE_APPLICATION": "", "PORT": "8765",

@@ -134,6 +134,7 @@ def arreter():
 
 
 if __name__ == "__main__":
+    C.preparer_espace()
     args = sys.argv[1:]
     if "--verifier" in args:
         p = verifier()

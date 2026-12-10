@@ -74,6 +74,11 @@ jamais être réutilisé** (entreprise, pays, durée, dates du modèle) : seule 
 L'en-tête (nom, adresse, téléphone, e-mail) et la signature sont ajoutés automatiquement depuis le
 profil : ne les écris pas.
 
+Si l'élève a fourni sa propre lettre (`documents/ma-lettre.docx`), `stage modele` l'affiche aussi :
+inspire-toi de son ton et des faits qu'elle cite **s'ils figurent aussi dans le CV ou la fiche
+candidat**, mais écris une lettre nouvelle pour chaque entreprise (jamais de phrases recopiées). Sa
+police et ses marges sont appliquées automatiquement.
+
 - Date, destinataire (nom de l'entreprise, puis ville et pays ; adresse postale seulement si elle est
   publiée), ligne « Subject : … », « Dear Sir or Madam, ».
 - **Quatre paragraphes**, 230 à 280 mots au total (200 à 250 en français) : la lettre doit tenir

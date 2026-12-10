@@ -44,7 +44,7 @@ DEFAUT = {
     "tailles": ["Startup", "PME", "Grand groupe"],
     "exclusions": "Postes purement commerciaux. Offres qui demandent de l'argent ou des données bancaires.",
     "consignes": "",
-    "par_session": 8,
+    "par_session": 5,
     "plafond_jour": 15,
     # Qui est le candidat : en-tête des lettres, signature des mails, textes de l'application.
     "candidat": {
