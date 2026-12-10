@@ -16,20 +16,27 @@ l'utilisateur (portée « user »). Essaie dans cet ordre et arrête-toi dès qu
 claude plugin install stage-agent --marketplace loizsys/stage-agent
 ```
 
-**B. Sinon, l'élève tape lui-même une commande** (tu ne peux pas lancer une commande « / » à sa
-place). Demande-lui de copier ceci dans la zone de message et de l'envoyer :
+**B. Sinon, l'élève ajoute le catalogue à la souris** (tu ne peux pas cliquer à sa place). Le plugin
+n'est pas dans le catalogue officiel : le chercher dans la barre de recherche ne donne rien tant que
+le catalogue `loizsys/stage-agent` n'est pas ajouté. Guide-le :
+1. dans l'application Claude, barre latérale › **Personnaliser** (*Customize*) › **Plugins**
+   (ou, dans un navigateur, https://claude.ai/customize/plugins) ;
+2. bouton **Ajouter** (*Add*) › **Ajouter un marketplace** (*Add marketplace*) ;
+3. coller `loizsys/stage-agent` et valider ;
+4. **Stage Agent** apparaît dans la liste : l'ouvrir et cliquer **Ajouter** (*Add*).
+Le plugin est alors lié à son compte Claude. Dans l'onglet Code, il se charge à la conversation
+suivante (ou après `/reload-plugins`).
+
+**B bis. Ou avec deux commandes** à copier dans la zone de message, l'une après l'autre :
 
 ```
-/plugin install stage-agent --marketplace loizsys/stage-agent
+/plugin marketplace add loizsys/stage-agent
+/plugin install stage-agent@stage-agent
 ```
 
-Si l'application refuse la commande, guide-le à la souris : bouton **+** à côté de la zone de message ›
-**Add plugins** (ou **Plugins** › **Browse plugins**) › ajouter le catalogue `loizsys/stage-agent`
-s'il ne le voit pas › **stage-agent** › **Install**, pour son compte (« user »).
-
-Quand c'est fait, demande-lui d'activer la mise à jour automatique (conseillé) : `/plugin` › onglet
-*Marketplaces* › *stage-agent* › mise à jour automatique. S'il ne trouve pas, ce n'est pas grave :
-l'application affichera un bandeau quand une nouvelle version sortira.
+Une fois installé, conseille-lui d'activer la mise à jour automatique si l'option existe chez lui
+(`/plugin` › onglet *Marketplaces* › *stage-agent*). Sinon l'application affichera un bandeau quand
+une nouvelle version sortira.
 
 **C. Si les plugins ne sont pas disponibles chez lui** (option absente, erreur persistante), fais une
 installation simple, sans plugin :

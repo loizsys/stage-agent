@@ -309,7 +309,7 @@ function bandeauMiseAJour() {
       h("b", {}, `Nouvelle version ${MAJ.derniere} de Stage Agent`, h("span", {}, ` (tu as la ${MAJ.actuelle})`)),
       MAJ.nouveautes.length ? h("ul", {}, MAJ.nouveautes.map(n => h("li", {}, n))) : null,
       MAJ.mode === "plugin" ? h("ol", {},
-        h("li", {}, "Dans Claude (onglet Code), tape ", h("code", {}, "/plugin"), ", onglet ", h("i", {}, "Installed"), ", choisis ", h("i", {}, "stage-agent"), " puis ", h("i", {}, "Update now"), "."),
+        h("li", {}, "Dans Claude (onglet Code), tape ", h("code", {}, "/plugin"), ", onglet ", h("i", {}, "Installed"), ", choisis ", h("i", {}, "stage-agent"), " puis ", h("i", {}, "Update now"), " (si tu l'as ajouté par ", h("i", {}, "Personnaliser › Plugins"), ", il se met à jour depuis ton compte Claude)."),
         h("li", {}, "Relance l'application : ", h("code", {}, "/stage-agent:ouvrir"), ". Tes candidatures et réglages ne bougent pas."))
       : h("ol", {}, h("li", {}, "Dans Claude (onglet Code), envoie : ", h("code", {}, `Mets à jour Stage Agent : ${MAJ.lien}`), ". Claude remplace le code et relance l'application ; tes candidatures et réglages ne bougent pas.")),
       MAJ.mode === "plugin" ? h("small", {}, "Pour ne plus y penser : ", h("code", {}, "/plugin"), " › ", h("i", {}, "Marketplaces"), " › ", h("i", {}, MAJ.catalogue), " › active la mise à jour automatique.") : null),

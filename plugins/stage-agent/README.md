@@ -9,15 +9,28 @@ Chacun l'utilise avec **son propre abonnement Claude**, et **ses données resten
 
 ## Installer (une seule fois, environ 15 minutes)
 
-1. Installe l'application Claude (claude.com/download) et ouvre l'onglet **Code**.
-2. Démarre une conversation (dossier au choix, par exemple Documents) et envoie :
-   > Installe Stage Agent : https://github.com/loizsys/stage-agent
-3. Claude t'explique quoi faire : à un moment, il te demandera de copier une commande `/plugin …`
-   dans la zone de message ou de cliquer sur **+** › **Plugins**. Ensuite il vérifie Python et les PDF,
-   lit ton CV, remplit ton profil avec toi, te propose une **recherche automatique chaque matin** et
-   ouvre l'application.
+Il te faut : l'application Claude (claude.com/download) avec un abonnement qui donne accès à l'onglet
+**Code**, et ton CV en Word (.docx).
 
-Il te faut : un abonnement Claude qui donne accès à l'onglet Code, et ton CV en Word (.docx).
+> Stage Agent n'est pas dans le catalogue officiel : le chercher dans la barre de recherche des plugins
+> ne donne rien. Il faut d'abord **ajouter son catalogue** (étape 1).
+
+**1. Ajouter le plugin (2 minutes)**
+- Dans l'application Claude : barre latérale › **Personnaliser** › **Plugins**
+  (ou sur le web : https://claude.ai/customize/plugins).
+- **Ajouter** › **Ajouter un marketplace** › colle `loizsys/stage-agent` › valide.
+- **Stage Agent** apparaît dans la liste : ouvre-le et clique **Ajouter**.
+
+*Autre méthode* : dans une conversation de l'onglet Code, envoie `/plugin marketplace add loizsys/stage-agent`,
+puis `/plugin install stage-agent@stage-agent`.
+
+**2. Installation guidée**
+- Ouvre une **nouvelle** conversation dans l'onglet **Code** (dossier au choix, par exemple Documents)
+  et envoie `/stage-agent:installer`.
+- Si la commande n'apparaît pas, envoie simplement :
+  > Installe Stage Agent : https://github.com/loizsys/stage-agent
+- Claude vérifie Python et les PDF, lit ton CV, remplit ton profil avec toi, te propose une
+  **recherche automatique chaque matin** et ouvre l'application.
 
 ## Au quotidien
 

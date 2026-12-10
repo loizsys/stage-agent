@@ -1,9 +1,7 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "date": "2026-12-10",
   "nouveautes": [
-    "Installation en un message : colle le lien du dépôt dans Claude",
-    "Bouton « Programme la recherche quotidienne »",
-    "Bandeau de mise à jour adapté à ton installation"
+    "Installation : ajouter d'abord le catalogue loizsys/stage-agent (Personnaliser › Plugins › Ajouter un marketplace)"
   ]
 }
