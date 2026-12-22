@@ -1,9 +1,8 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "date": "2026-12-22",
   "nouveautes": [
-    "La lettre part toujours en PDF, jamais en Word (envoi bloqué sinon, PDF recréé automatiquement)",
-    "Mac : Word ne redemande plus l'accès au dossier pour chaque lettre",
-    "Lettres et mails toujours en anglais, même pour une entreprise francophone"
+    "Refus : une réponse polie en anglais est prête, à envoyer en un clic dans le même fil",
+    "Refus noté à la main : le texte de la réponse est prêt à copier"
   ]
 }

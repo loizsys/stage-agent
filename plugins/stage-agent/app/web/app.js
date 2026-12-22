@@ -629,10 +629,60 @@ function vueRelances() {
   }))];
 }
 
+/* Réponse polie à un refus : garde la porte ouverte, sans rien promettre ni inventer. */
+function salutationReponse(r) {
+  // « Grafl, Carmen » ou « Carmen Grafl » : nom utilisé seulement si l'adresse confirme que c'est une personne.
+  const brut = (r?.de_nom || "").replace(/["']/g, "").trim();
+  const nom = /^[^,]+,[^,]+$/.test(brut) ? brut.split(",").reverse().map(x => x.trim()).join(" ") : brut;
+  const simple = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const local = simple((r?.de || "").split("@")[0]), mots = nom.split(/\s+/).filter(m => /^\p{L}[\p{L}-]+$/u.test(m));
+  const personne = mots.length >= 2 && mots.length <= 3 && nom.split(/\s+/).length === mots.length
+    && local.split(/[._-]+/).length >= 2 && [mots[0], mots[mots.length - 1]].every(m => local.split(/[._-]+/).includes(simple(m)));
+  return personne ? `Dear ${nom},` : "Dear Sir or Madam,";
+}
+
+function texteRefus(c, r) {
+  const st = E.profil.stage;
+  const quoi = c.type === "spontanee" ? "for an internship" : `for the ${c.intitule} position`;
+  return `${salutationReponse(r)}\n\nThank you for your reply and for taking the time to consider my application ${quoi}. I am disappointed, of course, but I understand your decision.\n\nI remain interested in ${c.entreprise}. If an internship becomes available between ${fmtDate(st.debut, "en")} and ${fmtDate(st.fin, "en")}, I would be glad to hear from you.\n\nThank you again, and I wish you and your team all the best.\n\nKind regards,\n${nomComplet()}`;
+}
+
+const brouillonsRefus = new Map();   // texte en cours de modification, gardé quand la page se redessine
+
+function blocRefus(r) {
+  const c = C().find(x => x.id === r.candidature_id);
+  if (!c) return null;
+  if (r.repondu_le) return h("div", { class: "alerte info" }, h("b", {}, ic("check"), `Réponse envoyée le ${fmtDateHeure(r.repondu_le)}`), h("div", { style: { whiteSpace: "pre-wrap" } }, r.reponse_envoyee || ""));
+  if (c.refus_repondu_le) return null;
+  if (!r.repondre_a) return h("div", { class: "alerte info" }, h("b", {}, ic("courrier"), "Pas de réponse possible"), "L'entreprise a écrit depuis une adresse automatique (« no-reply »).");
+  const ta = h("textarea", { class: "input", style: { minHeight: "250px" }, oninput: () => brouillonsRefus.set(r.id, ta.value) });
+  ta.value = brouillonsRefus.get(r.id) ?? texteRefus(c, r);
+  const envoyer = h("button", { class: "btn primaire", onclick: async e => {
+    const res = await faire(e.currentTarget, () => api(`/api/reponses/${encodeURIComponent(r.id)}/repondre`, { corps: ta.value }), `Réponse envoyée à ${c.entreprise}`);
+    if (res) brouillonsRefus.delete(r.id);
+  } }, ic("courrier"), r.classement === "Refus" ? "Envoyer la réponse" : "C'est un refus : envoyer la réponse");
+  const copier = h("button", { class: "btn", onclick: () => navigator.clipboard.writeText(ta.value).then(() => toast("Copié : colle-le dans ta réponse"), () => toast("Copie impossible : sélectionne le texte à la main.", true)) }, ic("fichier"), "Copier");
+  return h("div", { class: "champ" }, h("span", {}, "Réponse prête (modifiable)"),
+    h("small", { style: { color: "var(--muted)" } }, `À ${r.repondre_a}, dans le même fil, sans pièce jointe. Elle part dès que tu cliques.`), ta,
+    h("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } }, E.smtp_pret ? envoyer : null, copier));
+}
+
+async function proposerReponseRefus(c) {
+  // Refus noté à la main : le message n'est pas dans l'app, on donne le texte à coller dans sa messagerie.
+  if (R_().some(r => r.candidature_id === c.id && r.classement === "Refus")) return;
+  const texte = texteRefus(c);
+  if (await confirmer({ titre: `Répondre au refus de ${c.entreprise}`, icone: "courrier", ok: "Copier la réponse",
+    texte: h("span", { style: { whiteSpace: "pre-wrap", display: "block", textAlign: "left" } }, texte) }))
+    navigator.clipboard.writeText(texte).then(() => toast("Copié : réponds au mail de l'entreprise et colle-le"), () => toast("Copie impossible : recopie-le à la main.", true));
+}
+
 function selectReponse(c) {
   const s = h("select", { class: "input", style: { width: "auto", height: "34px" }, "aria-label": "Réponse reçue" },
     REPONSES.map(r => h("option", { value: r, selected: r === c.reponse ? true : null }, r === "Aucune" ? "Pas de réponse" : r)));
-  s.onchange = () => faire(s, () => act(c.id, "reponse", { reponse: s.value }), "Réponse enregistrée");
+  s.onchange = async () => {
+    const v = s.value, ok = await faire(s, () => act(c.id, "reponse", { reponse: v }), "Réponse enregistrée");
+    if (ok && v === "Refus") proposerReponseRefus(c);
+  };
   return s;
 }
 
@@ -664,7 +714,7 @@ async function validerReponse(btn, r, classement) {
     });
     location.hash = "#/entretiens";
     if (ok) await lancerClaude(null, `/api/${encodeURIComponent(c.id)}/plan`, "Plan de départ demandé", "Il apparaîtra dans Entretiens › Plan de départ.");
-  } else toast(classement === "Refus" ? "Noté. Un refus fait partie du jeu, la suite arrive." : "Réponse enregistrée");
+  } else toast(classement === "Refus" ? "Noté. Une réponse polie reste prête dans « Traitées »." : "Réponse enregistrée");
 }
 
 function carteMessage(r, { compact = false } = {}) {
@@ -685,21 +735,31 @@ function carteMessage(r, { compact = false } = {}) {
   const pjs = r.pieces?.length ? h("div", { class: "pjs" }, r.pieces.map(p => h("span", { class: "pj" }, ic("fichier"), p))) : null;
   const gmail = h("a", { class: "btn petit", href: lienGmail(r), target: "_blank", rel: "noopener noreferrer" }, ic("courrier"), MSG().fournisseur === "microsoft" ? "Ouvrir dans Outlook" : "Ouvrir dans Gmail");
 
-  let actions;
+  let actions, refus = null;
+  if (r.statut === "traitée" && r.classement === "Refus" && !compact) refus = blocRefus(r);
   if (r.statut === "nouvelle") {
     const choix = h("select", { class: "input", style: { width: "auto", height: "34px" }, "aria-label": "Classement" },
       REPONSES.slice(1).map(x => h("option", { value: x, selected: x === (prop || "Entretien") ? true : null }, LIB_REPONSE[x])));
+    const valider = h("button", { class: "btn petit primaire", onclick: e => validerReponse(e.currentTarget, r, choix.value) });
+    refus = compact ? null : blocRefus(r);
+    const majRefus = () => {
+      const oui = choix.value === "Refus" && !!refus;
+      if (refus) refus.style.display = oui ? "" : "none";
+      valider.className = "btn petit" + (oui ? "" : " primaire");
+      valider.replaceChildren(ic("check"), oui ? "Valider sans répondre" : "Valider");
+    };
+    choix.onchange = majRefus; majRefus();
     actions = [
       h("span", { class: "suggestion" }, ic("etincelle"), prop ? `Proposé : ${LIB_REPONSE[prop]} (${r.raison})` : "À lire : je n'ai pas su le classer"),
       h("span", { class: "espace" }),
       h("button", { class: "btn petit fantome", title: "Ce n'est pas une réponse à ta candidature", onclick: e => faire(e.currentTarget, () => api(`/api/reponses/${encodeURIComponent(r.id)}/ignorer`), "Message mis de côté") }, "Pas une réponse"),
       gmail, choix,
-      h("button", { class: "btn petit primaire", onclick: e => validerReponse(e.currentTarget, r, choix.value) }, ic("check"), "Valider")];
+      valider];
   } else {
     actions = [r.auto ? h("span", { class: "suggestion" }, "Classé automatiquement (accusé de réception)") : null, h("span", { class: "espace" }), gmail,
       h("button", { class: "btn petit fantome", onclick: e => faire(e.currentTarget, () => api(`/api/reponses/${encodeURIComponent(r.id)}/rouvrir`), "Message remis à traiter") }, ic("annuler"), "Reclasser")];
   }
-  return h("article", { class: "carte msg" + (r.statut === "nouvelle" ? " nouveau" : "") }, tete, corps, lire, pjs, h("div", { class: "msg-actions" }, actions));
+  return h("article", { class: "carte msg" + (r.statut === "nouvelle" ? " nouveau" : "") }, tete, corps, lire, pjs, refus, h("div", { class: "msg-actions" }, actions));
 }
 
 function bandeauBoite() {

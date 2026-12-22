@@ -15,6 +15,7 @@ import hashlib
 import json
 import mimetypes
 import os
+import re
 import secrets
 import smtplib
 import ssl
@@ -370,6 +371,39 @@ def relancer(nom, candidature, corps):
     raise ErreurMessagerie("Aucune messagerie connectée (page Réglages).")
 
 
+def objet_reponse(objet):
+    """« AW: RE: Application… » → « Re: Application… » (sur une seule ligne)."""
+    o = " ".join(str(objet or "").split())
+    while True:
+        n = re.sub(r"^(?:re|aw|sv|vs|antw|odp|rif|r|fwd?|tr|wg)\s*:\s*", "", o, flags=re.I)
+        if n == o:
+            return "Re: " + (o or "Internship application")
+        o = n
+
+
+def repondre(nom, dest, objet, corps, message_id):
+    """Répond à un message reçu, dans le même fil et sans pièce jointe (déjà confirmé par l'élève)."""
+    conf = lire_config()
+    f = fournisseur(conf)
+    objet = objet_reponse(objet)
+    vrai_id = message_id if message_id and not message_id.startswith(("<uid-", "<graph-")) else None
+    if f == "microsoft":
+        if vrai_id:
+            filtre = urllib.parse.quote("internetMessageId eq '" + vrai_id.replace("'", "''") + "'")
+            r = graph("GET", f"/me/messages?$filter={filtre}&$select=id&$top=1")
+            if r.get("value"):
+                graph("POST", f"/me/messages/{r['value'][0]['id']}/reply", {"message": {
+                    "toRecipients": [{"emailAddress": {"address": dest}}],
+                    "body": {"contentType": "Text", "content": corps}}})
+                return
+        _envoyer_microsoft(dest, objet, corps, [])
+        return
+    if f == "gmail" and gmail_pret(conf):
+        _envoyer_gmail(conf, nom, dest, objet, corps, [], vrai_id)
+        return
+    raise ErreurMessagerie("Aucune messagerie connectée (page Réglages).")
+
+
 def lien_brouillon(dest, objet, corps):
     """Lien qui ouvre le mail tout prêt dans la messagerie web (mode manuel)."""
     domaine = ecole().get("domaine", "")
@@ -386,7 +420,7 @@ def lire_messages_microsoft(depuis_iso, max_pages=20):
     """Messages de la boîte de réception reçus depuis une date (format ISO), du plus ancien au plus récent."""
     filtre = urllib.parse.quote(f"receivedDateTime ge {depuis_iso}")
     url = (f"{GRAPH}/me/mailFolders/inbox/messages?$filter={filtre}&$orderby=receivedDateTime"
-           "&$select=id,internetMessageId,conversationId,subject,from,receivedDateTime,body,hasAttachments,webLink&$top=50")
+           "&$select=id,internetMessageId,conversationId,subject,from,replyTo,receivedDateTime,body,hasAttachments,webLink&$top=50")
     tous = []
     for _ in range(max_pages):
         r = graph("GET", url, entetes={"Prefer": 'outlook.body-content-type="text"'})

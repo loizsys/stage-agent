@@ -414,6 +414,8 @@ def relever_microsoft(avertir=True):
                 "id": hashlib.sha1(mid.encode()).hexdigest()[:12], "message_id": mid,
                 "candidature_id": c["id"], "entreprise": c["entreprise"], "rattachement": comment,
                 "de": adr, "de_nom": nom, "objet": objet[:300], "date": quand.astimezone().isoformat(timespec="minutes"),
+                "repondre_a": next((x["emailAddress"]["address"] for x in m.get("replyTo") or []
+                                    if (x.get("emailAddress") or {}).get("address")), adr),
                 "recu_le": dt.datetime.now().isoformat(timespec="minutes"), "corps": corps,
                 "pieces": ["pièce jointe"] if m.get("hasAttachments") else [], "lien": m.get("webLink"),
                 "classement_auto": classement, "raison": raison, "statut": "nouvelle", "classement": None, "auto": False})
@@ -465,6 +467,7 @@ def _traiter(M, uids, reg, moi):
             "message_id": mid,
             "candidature_id": c["id"], "entreprise": c["entreprise"], "rattachement": comment,
             "de": adr, "de_nom": nom, "objet": objet[:300], "date": date,
+            "repondre_a": parseaddr(_dec(msg.get("Reply-To", "")))[1] or adr,
             "recu_le": dt.datetime.now().isoformat(timespec="minutes"),
             "corps": corps, "pieces": pieces,
             "classement_auto": classement, "raison": raison,
@@ -538,6 +541,25 @@ def changer_statut(rid, statut):
             r["classement"] = None
         _ecrire(FICHIER, tout)
     return r
+
+
+SANS_REPONSE = re.compile(r"(?:no|ne|not|do[-_.]?not|donot)[-_.]?(?:reply|respond|repondre|pas[-_.]?repondre)|noreply|mailer-daemon|postmaster", re.I)
+
+
+def adresse_reponse(r):
+    """Adresse à laquelle répondre, ou « » si l'expéditeur n'accepte pas de réponse (no-reply…)."""
+    a = (r.get("repondre_a") or r.get("de") or "").strip()
+    return "" if "@" not in a or SANS_REPONSE.search(a.split("@")[0]) else a
+
+
+def noter(rid, **valeurs):
+    """Ajoute des informations à un message (ex. la réponse envoyée)."""
+    with _fichiers:
+        tout = charger()
+        for r in tout:
+            if r["id"] == rid:
+                r.update(valeurs)
+        _ecrire(FICHIER, tout)
 
 
 def reponse_en_attente(cid):

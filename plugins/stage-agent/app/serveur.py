@@ -266,6 +266,42 @@ class Erreur(Exception):
     pass
 
 
+_envoi_refus = threading.Lock()
+
+
+def repondre_refus(rid, corps):
+    """Répond à un refus, sur clic de l'élève : valide le classement « Refus », puis envoie dans le même fil.
+
+    Une seule réponse par candidature. Ne compte pas dans le plafond du jour : ce n'est pas une prospection."""
+    corps = str(corps or "").strip()[:20000]
+    if not corps:
+        raise Erreur("Le message est vide")
+    with _envoi_refus:                      # double clic : le second attend, puis est refusé
+        r = next((x for x in B.charger() if x["id"] == rid), None)
+        if not r or r.get("statut") == "ignorée":
+            raise Erreur("Message introuvable ou mis de côté")
+        dest = B.adresse_reponse(r)
+        if not dest:
+            raise Erreur("L'entreprise a écrit depuis une adresse qui n'accepte pas de réponse")
+        if not smtp_pret():
+            raise Erreur("Aucune messagerie connectée (page Réglages)")
+        if trouver(R.charger(), r["candidature_id"]).get("refus_repondu_le"):
+            raise Erreur("Tu as déjà répondu à ce refus")
+        if r.get("classement") != "Refus":
+            r, _ = B.classer_manuellement(rid, "Refus")
+        with R.verrou():
+            reg = R.charger()
+            c = trouver(reg, r["candidature_id"])
+            try:
+                M.repondre(nom_candidat(), dest, r.get("objet"), corps, r.get("message_id"))
+            except Exception as ex:
+                raise Erreur(f"L'envoi a échoué, rien n'est parti : {ex}")
+            c["refus_repondu_le"] = dt.datetime.now().isoformat(timespec="minutes")
+            R.sauver(reg)
+        B.noter(rid, repondu_le=c["refus_repondu_le"], reponse_envoyee=corps)
+    return c
+
+
 def trouver(reg, ident):
     for c in reg:
         if c["id"] == ident:
@@ -620,7 +656,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
                     c["envoi_prevu_detail"] = decrire_creneau(c["pays"], q)
             return self._json(200, {
                 "candidatures": reg,
-                "reponses": B.charger(),
+                "reponses": [{**r, "repondre_a": B.adresse_reponse(r)} for r in B.charger()],
                 "boite": B.etat_public(),
                 "cout_vie": CV.charger(),
                 "budgets": CV.budgets(),
@@ -689,6 +725,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
                     raise Erreur("Aucune messagerie connectée (page Réglages)")
                 n = B.relever(conf)
                 return self._json(200, {"ok": True, "nouveaux": n, "boite": B.etat_public()})
+            if len(parties) == 4 and parties[:2] == ["api", "reponses"] and parties[3] == "repondre":
+                return self._json(200, {"ok": True, "candidature": repondre_refus(parties[2], donnees.get("corps"))})
             if len(parties) == 4 and parties[:2] == ["api", "reponses"]:
                 rid, act = parties[2], parties[3]
                 if act == "valider":
