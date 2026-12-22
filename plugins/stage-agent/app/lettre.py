@@ -237,8 +237,39 @@ def _soffice():
 
 
 def _word_mac(docx, pdf):
+    """Word pour Mac demande une autorisation par DOSSIER (« Octroyer l'accès au fichier »).
+
+    Chaque lettre ayant son propre dossier, il la redemandait à chaque fois et la conversion échouait sans
+    clic. On passe donc toujours par le même dossier de travail, à autoriser une seule fois. Un verrou évite
+    que l'application et la recherche programmée pilotent Word en même temps."""
     if not (C.MAC and os.path.isdir("/Applications/Microsoft Word.app")):
         return False
+    import systeme as S
+    travail = os.path.join(os.path.dirname(C.PRIVE), "conversion")
+    os.makedirs(travail, exist_ok=True)
+    with S.verrou_fichier(os.path.join(C.PRIVE, "conversion.verrou")):
+        copie = os.path.join(travail, os.path.basename(docx))
+        sortie = os.path.splitext(copie)[0] + ".pdf"
+        try:
+            for x in (copie, sortie):
+                if os.path.exists(x):
+                    os.remove(x)
+            shutil.copyfile(docx, copie)
+            _piloter_word_mac(copie, sortie)
+            if os.path.exists(sortie):
+                shutil.copyfile(sortie, pdf)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            detail = (e.stderr or b"").decode("utf-8", "replace").strip()[:200] if e.stderr else "pas de réponse"
+            raise RuntimeError(f"{detail}. Si Word affiche « Octroyer l'accès au fichier », clique Sélectionner puis "
+                               "Octroyer l'accès : une seule fois suffit") from None
+        finally:
+            for x in (copie, sortie):
+                if os.path.exists(x):
+                    os.remove(x)
+    return os.path.exists(pdf)
+
+
+def _piloter_word_mac(docx, pdf):
     nom = os.path.basename(docx).replace('"', "")
     script = f'''
 set inF to POSIX file "{docx}"
@@ -257,7 +288,6 @@ tell application "Microsoft Word"
   close d saving no
 end tell'''
     subprocess.run(["osascript", "-e", script], check=True, capture_output=True, timeout=180)
-    return os.path.exists(pdf)
 
 
 def _word_windows(docx, pdf):

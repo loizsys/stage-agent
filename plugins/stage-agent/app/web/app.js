@@ -495,7 +495,13 @@ function detail(c, portail) {
       h("label", { class: "champ" }, h("span", {}, "Message (modifiable)"), corps),
       h("div", { class: "champ" }, h("span", {}, "Pièces jointes"), pieces(c))),
     lettre: () => h("div", { class: "panneau" },
-      h("iframe", { class: "pdf", src: "/fichier?chemin=" + encodeURIComponent(c.pieces_jointes[1]) + "#view=FitH&toolbar=0", title: "Aperçu de la lettre" }),
+      c.pieces_jointes[1].toLowerCase().endsWith(".pdf")
+        ? h("iframe", { class: "pdf", src: "/fichier?chemin=" + encodeURIComponent(c.pieces_jointes[1]) + "#view=FitH&toolbar=0", title: "Aperçu de la lettre" })
+        : ["Envoyée", "Soumise (portail)", "Rejetée"].includes(c.statut)
+        ? h("p", {}, "Cette lettre est au format Word : pas d'aperçu ici, ouvre le fichier ci-dessous.")
+        : h("div", { class: "alerte" }, h("b", {}, ic("alerte"), "Cette lettre est encore en Word"),
+            h("p", { style: { margin: "0 0 10px" } }, "Elle ne peut pas partir tant que le PDF n'est pas créé. L'application réessaie toute seule ; tu peux aussi le lancer maintenant (jusqu'à 3 minutes si Word est lent)."),
+            h("button", { class: "btn petit", onclick: e => faire(e.currentTarget, () => act(c.id, "pdf"), "PDF créé et joint") }, ic("fichier"), "Créer le PDF")),
       h("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap" } }, pieces(c),
         c.lettre_docx ? h("a", { class: "pj", href: "/fichier?chemin=" + encodeURIComponent(c.lettre_docx) }, ic("fichier"), "Version Word (.docx)") : null),
       blocRetouche(c)),

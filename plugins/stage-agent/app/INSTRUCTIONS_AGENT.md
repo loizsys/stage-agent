@@ -81,7 +81,7 @@ police et ses marges sont appliquées automatiquement.
 
 - Date, destinataire (nom de l'entreprise, puis ville et pays ; adresse postale seulement si elle est
   publiée), ligne « Subject : … », « Dear Sir or Madam, ».
-- **Quatre paragraphes**, 230 à 280 mots au total (200 à 250 en français) : la lettre doit tenir
+- **Quatre paragraphes**, 230 à 280 mots au total : la lettre doit tenir
   sur **une seule page** avec la signature, sinon `stage registre` la refuse. Anglais britannique
   simple et clair, cohérent avec le niveau réel de l'élève (pas de tournures trop sophistiquées) :
   1. **Accroche** : le poste visé et où il a été vu (seulement si c'est vrai), qui est l'élève
@@ -96,16 +96,16 @@ police et ses marges sont appliquées automatiquement.
   4. **Conclusion** : motivation, « Please find my CV attached », demande d'entretien, remerciements.
 - Formule : « Yours faithfully, » avec « Dear Sir or Madam, » ; « Yours sincerely, » seulement si un
   nom de contact est publié (et alors « Dear Prénom Nom, » : n'ajoute pas Mr ou Ms d'après le prénom).
-- Pour une entreprise francophone, écris la lettre en français avec la même structure :
-  `objet_label` « Objet : », « Madame, Monsieur, », formule « Je vous prie d'agréer, Madame,
-  Monsieur, l'expression de mes salutations distinguées. ».
+- **Langue** : lettre, mail, objet et date sont **toujours en anglais**, même pour une entreprise ou une
+  offre francophone (`stage registre` refuse un texte en français). Pour une entreprise francophone, tu
+  peux ajouter que le français est la langue maternelle de l'élève, si sa fiche candidat le dit.
 - Au moins un élément **précis et vérifiable** sur l'entreprise ou le poste. Pas de flatterie
   creuse. Ne dis jamais qu'un poste est ouvert sans offre publiée.
 - Ne parle jamais de rémunération.
 
 ## Le mail d'accompagnement
 
-Court (120 à 200 mots), dans la langue de la lettre, en texte brut. Il annonce le CV et la lettre en
+Court (120 à 200 mots), en anglais, en texte brut. Il annonce le CV et la lettre en
 pièces jointes. Modèle (à adapter avec la fiche candidat, ne change pas les faits) :
 
 ```
@@ -130,7 +130,6 @@ Kind regards,
 Objets :
 - offre publiée : « Application – [Intitulé exact de l'offre] – [Prénom Nom] »
 - spontanée : « Spontaneous application – [Domaine] Internship ([début] – [fin]) – [Prénom Nom] »
-- en français : « Candidature – [Intitulé] – [Prénom Nom] » / « Candidature spontanée – Stage en [domaine] ([début] – [fin]) – [Prénom Nom] »
 
 ## Déroulé d'une session
 
@@ -221,8 +220,7 @@ Objets :
 
 - `type` : `"offre"` ou `"spontanee"`. `mode` : `"mail"` ou `"portail"` (avec `"portail"`, `email`,
   `email_source` et `mail` peuvent être vides).
-- `langue` : `"en"` ou `"fr"`. Date de la lettre = date du jour, au format « 30 November 2026 »
-  (anglais) ou « 30 novembre 2026 » (français).
+- `langue` : toujours `"en"`. Date de la lettre = date du jour, au format « 30 November 2026 ».
 
 ## Préparation d'entretien
 

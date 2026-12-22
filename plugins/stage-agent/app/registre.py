@@ -94,6 +94,24 @@ def cmd_deja_vus():
         print(f"- {c['entreprise']} | {c.get('pays','')} | {domaine(c.get('email',''))} | {c.get('lien','')} | {c['statut']}")
 
 
+def langue_du_texte(texte):
+    """« fr », « en » ou None si le texte est trop court pour trancher (mots-outils les plus courants)."""
+    mots = re.findall(r"[a-zàâçéèêëîïôûù]+", texte.lower())
+    fr = sum(m in {"je", "vous", "votre", "une", "dans", "mon", "les", "des", "pour", "est"} for m in mots)
+    en = sum(m in {"the", "your", "my", "with", "and", "would", "for", "is", "of", "to"} for m in mots)
+    return None if fr + en < 8 or fr == en else ("fr" if fr > en else "en")
+
+
+def verifier_anglais(lettre, mail):
+    """Lettres et mails sont toujours en anglais, quel que soit le pays : refuse un texte en français."""
+    textes = {"La lettre": " ".join(str(p) for p in (lettre or {}).get("paragraphes", [])),
+              "Le mail": str((mail or {}).get("corps", ""))}
+    for nom, texte in textes.items():
+        if langue_du_texte(texte) == "fr":
+            sys.exit(f"MAUVAISE LANGUE : {nom} est en français. Les lettres et les mails sont toujours en anglais, "
+                     "même pour une entreprise francophone. Rien n'a changé.")
+
+
 def cmd_ajouter(chemin):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import lettre as gen
@@ -113,6 +131,10 @@ def cmd_ajouter(chemin):
             sys.exit("mode 'mail' : 'mail.objet' et 'mail.corps' sont obligatoires")
     if int(c["pertinence"]) < 4:
         sys.exit("Pertinence < 4 : ne pas ajouter (le signaler seulement dans le compte rendu)")
+
+    if c["langue"] != "en":
+        sys.exit("langue doit être 'en' : les lettres et les mails sont toujours en anglais")
+    verifier_anglais(c["lettre"], c.get("mail"))
 
     with verrou():
         reg = charger()
@@ -135,7 +157,7 @@ def cmd_ajouter(chemin):
             import shutil
             shutil.rmtree(os.path.join(RACINE, dossier), ignore_errors=True)
             sys.exit("LETTRE TROP LONGUE : elle dépasse une page (la signature déborde). "
-                     "Raccourcis-la (environ 250 mots en anglais, 220 en français) puis relance. Rien ajouté.")
+                     "Raccourcis-la (environ 250 mots) puis relance. Rien ajouté.")
         lettre_jointe = C.relatif(pdf or docx)
 
         entree = {
@@ -165,6 +187,70 @@ def cmd_ajouter(chemin):
         reg.append(entree)
         sauver(reg)
     print(f"Ajoutée : {ident} → {entree['statut']} (lettre : {lettre_jointe})")
+
+
+NON_ENVOYEES = ("À valider", "Programmée", "À compléter (portail)", "Erreur")
+
+
+def lettre_en_pdf(c):
+    """Vrai si la lettre jointe est bien un PDF (une lettre ne part jamais en Word)."""
+    return c["pieces_jointes"][1].lower().endswith(".pdf")
+
+
+def adopter_pdf(c):
+    """Joint le PDF rangé à côté du .docx s'il est complet, à jour, d'une page et de la bonne entreprise.
+
+    Word finit parfois la conversion après l'abandon de l'agent, ou l'élève exporte le PDF lui-même."""
+    import lettre as gen
+    if lettre_en_pdf(c):
+        return True
+    docx = os.path.join(RACINE, c["lettre_docx"])
+    pdf = os.path.splitext(docx)[0] + ".pdf"
+    if not os.path.isfile(pdf) or (os.path.isfile(docx) and os.path.getmtime(pdf) < os.path.getmtime(docx)):
+        return False
+    with open(pdf, "rb") as f:
+        if b"%%EOF" not in f.read()[-1024:]:
+            return False  # encore en cours d'écriture
+    if gen.nombre_pages(pdf) > 1:
+        return False
+    texte = gen.texte_pdf(pdf)
+    norm = lambda t: " ".join(t.split()).lower()
+    if texte is not None and norm(c["lettre"]["destinataire"][0]) not in norm(texte):
+        return False
+    c["pieces_jointes"][1] = C.relatif(pdf)
+    return True
+
+
+def completer_pdf(ident, convertir=True):
+    """Remplace la lettre Word d'une candidature pas encore envoyée par son PDF. Renvoie True si c'est un PDF.
+
+    La conversion (lente) se fait hors du verrou pour ne pas bloquer l'application."""
+    import lettre as gen
+    c = next((x for x in charger() if x["id"] == ident), None)
+    if not c or c["statut"] not in NON_ENVOYEES:
+        return False
+    if lettre_en_pdf(c):
+        return True
+    if not adopter_pdf(c):
+        if not convertir:
+            return False
+        gen.convertir_pdf(os.path.join(RACINE, c["lettre_docx"]), verif=c["lettre"]["destinataire"][0])
+    with verrou():
+        reg = charger()
+        c = next((x for x in reg if x["id"] == ident), None)
+        if not c or c["statut"] not in NON_ENVOYEES or not adopter_pdf(c):
+            return False
+        sauver(reg)
+    return True
+
+
+def cmd_pdf():
+    """Crée ou récupère les PDF manquants des lettres pas encore envoyées."""
+    a_faire = [c for c in charger() if c["statut"] in NON_ENVOYEES and not lettre_en_pdf(c)]
+    if not a_faire:
+        print("Toutes les lettres à envoyer sont en PDF.")
+    for c in a_faire:
+        print(f"- {c['entreprise']} : " + ("PDF joint" if completer_pdf(c["id"]) else "toujours en Word (PDF impossible ou plus d'une page)"))
 
 
 def cmd_lettre(ident):
@@ -198,6 +284,7 @@ def cmd_retoucher(ident, chemin):
             sys.exit(f"Candidature introuvable : {ident}")
         if c["statut"] not in ("À valider", "À compléter (portail)", "Erreur"):
             sys.exit(f"Statut « {c['statut']} » : on ne retouche plus une lettre envoyée ou programmée.")
+        verifier_anglais(d["lettre"], d.get("mail") if d.get("mail") else c.get("mail"))
         docx = os.path.join(RACINE, c["lettre_docx"])
         pdf = os.path.splitext(docx)[0] + ".pdf"
         pdf_rel = C.relatif(pdf)
@@ -218,7 +305,7 @@ def cmd_retoucher(ident, chemin):
         for x, b in sauvegardes:
             os.remove(b)
         c["pieces_jointes"][1] = pdf_rel
-        c["lettre"] = d["lettre"]
+        c["lettre"], c["langue"] = d["lettre"], "en"
         if isinstance(d.get("mail"), dict) and d["mail"].get("corps") and c["mode"] == "mail":
             c["mail"] = {"objet": str(d["mail"].get("objet") or c["mail"]["objet"]), "corps": str(d["mail"]["corps"])}
         note = str(d.get("consigne", "")).strip()[:300]
@@ -392,6 +479,8 @@ if __name__ == "__main__":
         cmd_resume()
     elif a[0] == "contacts" and len(a) == 3:
         cmd_contacts(a[1], a[2])
+    elif a[0] == "pdf" and len(a) == 1:
+        cmd_pdf()
     elif a[0] == "lettre" and len(a) == 2:
         cmd_lettre(a[1])
     elif a[0] == "retoucher" and len(a) == 3:

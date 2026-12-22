@@ -1,10 +1,9 @@
 {
-  "version": "1.1.0",
-  "date": "2026-12-10",
+  "version": "1.1.1",
+  "date": "2026-12-22",
   "nouveautes": [
-    "Mots de passe et accès de messagerie rangés hors de Documents (plus de synchronisation OneDrive/iCloud, jamais sauvegardés)",
-    "Ta propre lettre de motivation, si tu en as une : sa police et ses marges sont reprises",
-    "5 candidatures par recherche par défaut, pour ménager ton abonnement Claude",
-    "Tests automatiques avant chaque version"
+    "La lettre part toujours en PDF, jamais en Word (envoi bloqué sinon, PDF recréé automatiquement)",
+    "Mac : Word ne redemande plus l'accès au dossier pour chaque lettre",
+    "Lettres et mails toujours en anglais, même pour une entreprise francophone"
   ]
 }

@@ -167,6 +167,8 @@ def verifier_envoi(reg, c, conf, plafond):
     for p in c["pieces_jointes"]:
         if not os.path.exists(os.path.join(RACINE, p)):
             raise Erreur(f"Pièce jointe manquante : {p}")
+    if not R.adopter_pdf(c):
+        raise Erreur("La lettre n'est pas encore en PDF : rien n'est parti. Ouvre l'onglet Lettre et clique « Créer le PDF ».")
 
 
 def envoyer_candidature(reg, c, conf, objet, corps):
@@ -195,6 +197,25 @@ def boucle_programmes():
             traiter_programmes()
         except Exception as ex:
             sys.stderr.write(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] envoi programmé : {ex}\n")
+        time.sleep(60)
+
+
+def boucle_pdf():
+    """Thread : récupère ou refait les PDF manquants (au plus 3 conversions par lettre, pour ne pas rouvrir Word sans fin)."""
+    import time
+    essais, tour = {}, 0
+    time.sleep(15)
+    while True:
+        try:
+            for c in R.charger():
+                if c["statut"] in R.NON_ENVOYEES and not R.lettre_en_pdf(c):
+                    convertir = tour % 10 == 0 and essais.get(c["id"], 0) < 3
+                    if convertir:
+                        essais[c["id"]] = essais.get(c["id"], 0) + 1
+                    R.completer_pdf(c["id"], convertir=convertir)
+        except Exception as ex:
+            sys.stderr.write(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] PDF des lettres : {ex}\n")
+        tour += 1
         time.sleep(60)
 
 
@@ -695,6 +716,12 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 objet = str(donnees.get("objet") or c.get("mail", {}).get("objet", ""))
                 corps = str(donnees.get("corps") or c.get("mail", {}).get("corps", ""))
                 return self._json(200, {"ok": True, "url": M.lien_brouillon(c["email"], objet, corps)})
+            if len(parties) == 3 and parties[0] == "api" and parties[2] == "pdf":
+                c = trouver(R.charger(), parties[1])
+                if not R.completer_pdf(c["id"]):
+                    raise Erreur("PDF impossible pour l'instant (Word ne répond pas, ou la lettre dépasse une page). Ouvre la version "
+                                 "Word, enregistre-la en PDF dans le même dossier avec le même nom, puis réessaie.")
+                return self._json(200, {"ok": True})
             if parties == ["api", "aides", "chercher"]:
                 return self._json(200, {"ok": True, **copier_et_ouvrir(f"{contexte()} {PROMPT_AIDES_SUITE}")})
             if parties == ["api", "veille", "verifier"]:
@@ -749,5 +776,6 @@ if __name__ == "__main__":
         threading.Thread(target=B.boucle, args=(lire_config,), daemon=True, name="releve").start()
         threading.Thread(target=boucle_programmes, daemon=True, name="programmes").start()
         threading.Thread(target=S.boucle, daemon=True, name="sauvegarde").start()
+        threading.Thread(target=boucle_pdf, daemon=True, name="pdf").start()
         print(f"Stage Agent : {url}  (Ctrl+C pour arrêter)")
         serveur.serve_forever()
